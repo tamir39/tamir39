@@ -21,31 +21,43 @@ I pay attention to where someone looks first, whether the next action is clear, 
 <table>
   <tbody>
     <tr>
-      <td>
-        <img src="./assets/logos/interface-atlas-motion.svg" width="44" align="absmiddle" alt="Interface Atlas logo" /> &nbsp; <strong><a href="https://github.com/tamir39/interface-atlas">Interface Atlas</a></strong> · Frontend design library<br />
-        I turn references into reusable themes, component patterns and project design briefs, with live previews to check the result.<br />
-        <sub><a href="https://tamir39.github.io/interface-atlas/">Live catalog ↗</a> · <a href="https://tamir39.github.io/interface-atlas/examples/agent-control-ui-trial/preview/">Harbor Desk demo ↗</a></sub>
+      <td width="50" align="center" valign="top">
+        <a href="https://github.com/tamir39/interface-atlas"><img src="./assets/logos/interface-atlas-motion.svg" width="50" alt="Interface Atlas logo" /></a>
+      </td>
+      <td valign="top">
+        <p><strong><a href="https://github.com/tamir39/interface-atlas">Interface Atlas</a></strong> · Frontend design library</p>
+        <p>I turn references into reusable themes, component patterns and project design briefs, with live previews to check the result.</p>
+        <p><sub><a href="https://tamir39.github.io/interface-atlas/">Live catalog ↗</a> · <a href="https://tamir39.github.io/interface-atlas/examples/agent-control-ui-trial/preview/">Harbor Desk demo ↗</a></sub></p>
       </td>
     </tr>
     <tr>
-      <td>
-        <img src="./assets/logos/100b-studio-motion.svg" width="44" align="absmiddle" alt="100b.studio logo" /> &nbsp; <strong><a href="https://100b.studio/">100b.studio</a></strong> · Co-founder and frontend developer<br />
-        I built the interactive canvas wireframe, capability diagrams that animate in view, and a process timeline that follows the reader’s scroll.<br />
-        <sub><a href="https://www.tamir39.com/missions/100b-studio">Case study ↗</a></sub>
+      <td width="50" align="center" valign="top">
+        <a href="https://100b.studio/"><img src="./assets/logos/100b-studio-motion.svg" width="50" alt="100b.studio logo" /></a>
+      </td>
+      <td valign="top">
+        <p><strong><a href="https://100b.studio/">100b.studio</a></strong> · Co-founder and frontend developer</p>
+        <p>I built the interactive canvas wireframe, capability diagrams that animate in view, and a process timeline that follows the reader’s scroll.</p>
+        <p><sub><a href="https://www.tamir39.com/missions/100b-studio">Case study ↗</a></sub></p>
       </td>
     </tr>
     <tr>
-      <td>
-        <img src="./assets/logos/zuno-motion.svg" width="44" align="absmiddle" alt="Zuno logo" /> &nbsp; <strong><a href="https://www.zuno.page/">Zuno</a></strong> · Personal full-stack PWA<br />
-        Private Zones with invites that resume after sign-in, shared timelines, local drafts, and voting. Visitors choose when an app update reloads their session.<br />
-        <sub><a href="https://www.tamir39.com/missions/zuno">Case study ↗</a></sub>
+      <td width="50" align="center" valign="top">
+        <a href="https://www.zuno.page/"><img src="./assets/logos/zuno-motion.svg" width="50" alt="Zuno logo" /></a>
+      </td>
+      <td valign="top">
+        <p><strong><a href="https://www.zuno.page/">Zuno</a></strong> · Personal full-stack PWA</p>
+        <p>Private Zones with invites that resume after sign-in, shared timelines, local drafts, and voting. Visitors choose when an app update reloads their session.</p>
+        <p><sub><a href="https://www.tamir39.com/missions/zuno">Case study ↗</a></sub></p>
       </td>
     </tr>
     <tr>
-      <td>
-        <img src="./assets/logos/enstudy-hub-motion.svg" width="44" align="absmiddle" alt="EnStudy-Hub logo" /> &nbsp; <strong><a href="https://en-study-hub.vercel.app/">EnStudy-Hub</a></strong> · Frontend development and UI/UX<br />
-        A vocabulary app with personal collections, CSV import preview and validation, spaced review sessions, and progress charts.<br />
-        <sub><a href="https://www.tamir39.com/missions/enstudy-hub">Case study ↗</a></sub>
+      <td width="50" align="center" valign="top">
+        <a href="https://en-study-hub.vercel.app/"><img src="./assets/logos/enstudy-hub-motion.svg" width="50" alt="EnStudy-Hub logo" /></a>
+      </td>
+      <td valign="top">
+        <p><strong><a href="https://en-study-hub.vercel.app/">EnStudy-Hub</a></strong> · Frontend development and UI/UX</p>
+        <p>A vocabulary app with personal collections, CSV import preview and validation, spaced review sessions, and progress charts.</p>
+        <p><sub><a href="https://www.tamir39.com/missions/enstudy-hub">Case study ↗</a></sub></p>
       </td>
     </tr>
   </tbody>

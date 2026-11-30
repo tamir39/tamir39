@@ -5,6 +5,78 @@ const { themes, motion, adaptiveSvg } = theme;
 const user = 'tamir39';
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
 
+const variants = [
+  { name: 'github-dashboard', colors: themes.light, animated: true },
+  { name: 'github-dashboard-dark', colors: themes.dark, animated: true },
+  { name: 'github-dashboard-static', colors: themes.light, animated: false },
+  { name: 'github-dashboard-adaptive', colors: themes.light, animated: true, adaptive: true },
+  { name: 'github-dashboard-static-adaptive', colors: themes.light, animated: false, adaptive: true },
+];
+const lightSpace = '--activity-violet:#8250df;--activity-orbit:#5178c2;--activity-nebula:#e9e0fb;--activity-moon-light:#f7f8ff;--activity-moon-dark:#7873c0';
+const darkSpace = '--activity-violet:#a371f7;--activity-orbit:#9ccaff;--activity-nebula:#332656;--activity-moon-light:#b9d6ff;--activity-moon-dark:#252b64';
+const headerOrbit = 'M488 40a108 28 0 1 1 216 0a108 28 0 1 1 -216 0';
+const moonRing = 'M557 40a39 11 0 0 0 78 0';
+const starPoints = [[480,30,1.4],[498,17,1],[514,56,1.25],[535,25,1],[550,59,1.3],[617,17,1.2],[648,22,1.4],[656,59,1],[686,53,1.2],[711,27,1.3]];
+const chartStars = [[346,351],[641,351],[951,351]];
+
+function decorateDashboard(svg, { colors, animated, adaptive }) {
+  const trace = (path, color, delay) => animated
+    ? `<path class="trace" pathLength="1" d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" style="--delay:${delay}"/>`
+    : '';
+  const star = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--activity-orbit)" opacity=".72"/>`;
+  const flare = (x, y, size, delay) => `<path class="pulse" d="M${x-size} ${y}h${2*size}M${x} ${y-size}v${2*size}" fill="none" stroke="var(--activity-orbit)" stroke-linecap="round" style="--delay:${delay}"/>`;
+  const palette = colors === themes.dark ? darkSpace : lightSpace;
+  const adaptivePalette = adaptive ? `@media(prefers-color-scheme:dark){:root{${darkSpace}}}` : '';
+  const artwork = `
+<g id="activity-space" aria-hidden="true" pointer-events="none">
+  <style>:root{${palette}}${adaptivePalette}</style>
+  <defs>
+    <radialGradient id="activity-wash">
+      <stop stop-color="var(--activity-nebula)"/><stop offset="1" stop-color="var(--activity-nebula)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="activity-moon" cx=".28" cy=".25" r=".76">
+      <stop stop-color="var(--activity-moon-light)"/><stop offset="1" stop-color="var(--activity-moon-dark)"/>
+    </radialGradient>
+    <linearGradient id="activity-rings">
+      <stop stop-color="var(--activity-orbit)"/><stop offset="1" stop-color="var(--activity-violet)"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="596" cy="40" rx="139" ry="37" fill="url(#activity-wash)"/>
+  <g>
+    <path d="${headerOrbit}" fill="none" stroke="var(--activity-violet)" stroke-opacity=".45" stroke-dasharray="2 5"/>
+    ${trace(headerOrbit, 'var(--activity-violet)', '-4s')}
+  </g>
+  ${starPoints.map(([x,y,r]) => star(x,y,r)).join('\n  ')}
+  ${flare(519, 31, 4, '-1.8s')}${flare(665, 41, 4, '-.7s')}
+  <ellipse cx="596" cy="40" rx="39" ry="11" transform="rotate(-17 596 40)" fill="none" stroke="url(#activity-rings)" stroke-width="1.5"/>
+  <circle cx="596" cy="40" r="20" fill="url(#activity-moon)" stroke="var(--activity-orbit)" stroke-width=".75"/>
+  <path d="M579 34q15 5 33-3m-36 10q15 7 39-1m-36 9q17 6 34-2" fill="none" stroke="var(--activity-moon-light)" stroke-opacity=".4"/>
+  <g transform="rotate(-17 596 40)">
+    <path d="${moonRing}" fill="none" stroke="url(#activity-rings)" stroke-width="2"/>
+    ${trace(moonRing, 'var(--activity-moon-light)', '-1s')}
+  </g>
+  ${chartStars.map(([x,y], i) => `<g transform="translate(${x} ${y})">
+    <path d="M-9 5 2-4 13 1" fill="none" stroke="var(--activity-violet)" stroke-opacity=".55"/>
+    ${star(-9, 5, 1.6)}${flare(2, -4, 3, `-${i + 1}s`)}${star(13, 1, 1.6)}
+  </g>`).join('\n  ')}
+</g>
+`;
+  // Keep the existing chart and its metadata intact when restyling a saved snapshot.
+  const base = svg.replace(/\r?\n<g id="activity-space"[\s\S]*?(?=<\/svg>\s*$)/, '');
+  return base.replace(/<\/svg>(?=\s*$)/, `${artwork.replace(/[ \t]+$/gm, '')}</svg>`);
+}
+
+const assetPath = name => new URL(`../assets/${name}.svg`, import.meta.url);
+function writeVariants(renderVariant) {
+  const outputs = variants.map(variant => [assetPath(variant.name), renderVariant(variant)]);
+  for (const [file, art] of outputs) fs.writeFileSync(file, art);
+}
+
+if (process.argv.includes('--restyle')) {
+  writeVariants(variant => decorateDashboard(fs.readFileSync(assetPath(variant.name), 'utf8'), variant));
+  process.exit(0);
+}
+
 const headers = {
   Accept: 'application/vnd.github+json', 'User-Agent': 'tamir39-profile',
   'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json',
@@ -177,12 +249,8 @@ function render(c, animated = true) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="658" viewBox="0 0 1000 658" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title><style>${css}</style><rect x=".5" y=".5" width="999" height="657" rx="10" fill="${c.paper}" stroke="${c.line}"/>${body}</svg>`;
 }
 // Build every variant before writing, so failed data/geometry checks retain prior art.
-const outputs = {
-  'github-dashboard': render(themes.light),
-  'github-dashboard-dark': render(themes.dark),
-  'github-dashboard-static': render(themes.light, false),
-  'github-dashboard-adaptive': adaptiveSvg(render(themes.light)),
-  'github-dashboard-static-adaptive': adaptiveSvg(render(themes.light, false)),
-};
-for (const [name, art] of Object.entries(outputs)) fs.writeFileSync(`assets/${name}.svg`, art);
+writeVariants(variant => {
+  const art = render(variant.colors, variant.animated);
+  return decorateDashboard(variant.adaptive ? adaptiveSvg(art) : art, variant);
+});
 console.log(`Rendered GitHub calendar: ${totalContributions} contributions; monthly and weekday totals match; ${sorted.length} languages; ${originalCount} originals / ${forkCount} forks.`);
