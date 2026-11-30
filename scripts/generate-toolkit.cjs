@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
+const { galaxyBackground } = require('./galaxy-background.cjs');
 const marks = require('../assets/toolkit-marks.json');
 
 const c = themes.light;
@@ -34,9 +35,9 @@ const groups = [
   },
 ];
 const toolkitStyle = `
-:root{--react-mark:#087e8b;--violet-mark:#7045c2;--nebula:#ebe7ff;--starlight:#6844ba}
+:root{--react-mark:#087e8b;--violet-mark:#7045c2;--starlight:#6844ba}
 @media(prefers-color-scheme:dark){
-  :root{--react-mark:#61dafb;--violet-mark:#bf9aff;--nebula:#31234a;--starlight:#ba9dff}
+  :root{--react-mark:#61dafb;--violet-mark:#bf9aff;--starlight:#ba9dff}
 }
 .orbital-glint{opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -47,6 +48,7 @@ const toolkitStyle = `
 const escape = text => text.replaceAll('&', '&amp;');
 const rowHeight = 37;
 const iconSize = 24;
+const corner = 12;
 const cardHeight = ({ tools }) => 62 + rowHeight * Math.ceil(tools.length / 2);
 
 function toolLabel([label, name, fill], x, y) {
@@ -79,8 +81,7 @@ function card({ title, tools }, index, x, y, width, height) {
   const labels = tools.map((tool, i) =>
     toolLabel(tool, 19 + (i % 2) * Math.floor((width - 26) / 2), 47 + Math.floor(i / 2) * rowHeight)).join('\n    ');
   return `<g transform="translate(${x} ${y})">
-    <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="12" fill="${c.surface}" stroke="${c.line}"/>
-    <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="11" fill="url(#${index % 2 === 0 ? 'ice-wash' : 'violet-wash'})"/>
+    <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="${corner}" fill="none" stroke="${c.line}"/>
     <text x="18" y="32" font-size="25" font-weight="670" fill="${c.ink}">${escape(title)}</text>
     ${constellation(index, width - 107, accent)}
     ${labels}
@@ -98,25 +99,27 @@ function render(width, columns) {
     const row = groups.slice(index, index + columns);
     const height = Math.max(...row.map(cardHeight));
     row.forEach((group, column) => {
-      cards.push(card(group, index + column, column * (cardWidth + gap), y, cardWidth, height));
+      cards.push({ group, index: index + column, x: column * (cardWidth + gap), y, height });
     });
     y += height + gap;
   }
   const height = y - gap;
+  const shapes = cards.map(({ x, y, height }) =>
+    `<rect x="${x}" y="${y}" width="${cardWidth}" height="${height}" rx="${corner}"/>`).join('\n      ');
+  const content = cards.map(({ group, index, x, y, height }) => card(group, index, x, y, cardWidth, height)).join('\n  ');
   const panel = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
   <title id="title">Toolkit by area</title>
   <style>${motion}${toolkitStyle}</style>
   <defs>
-    <radialGradient id="ice-wash" cx="91%" cy="9%" r="69%">
-      <stop stop-color="${c.accentSurface}" stop-opacity=".88"/>
-      <stop offset="1" stop-color="${c.surface}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="violet-wash" cx="91%" cy="9%" r="69%">
-      <stop stop-color="var(--nebula)" stop-opacity=".86"/>
-      <stop offset="1" stop-color="${c.surface}" stop-opacity="0"/>
-    </radialGradient>
+    <clipPath id="toolkit-cards">
+      ${shapes}
+    </clipPath>
   </defs>
-  ${cards.join('\n  ')}
+  <g clip-path="url(#toolkit-cards)">
+    <rect width="${width}" height="${height}" fill="${c.paper}"/>
+    ${galaxyBackground({ width, height, radius: 1, seed: 42, strength: .86 })}
+  </g>
+  ${content}
 </svg>\n`;
   return adaptiveSvg(panel);
 }

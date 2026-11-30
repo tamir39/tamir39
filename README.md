@@ -18,6 +18,8 @@ I pay attention to where someone looks first, whether the next action is clear, 
 
 ## Selected projects
 
+<img src="./assets/tamir-project-nebula.svg" width="100%" alt="" />
+
 <table>
   <tbody>
     <tr>

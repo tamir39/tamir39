@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
+const { galaxyBackground } = require('./galaxy-background.cjs');
 
 const c = themes.light;
 const focusMotion = `
@@ -80,13 +81,11 @@ const groups = [
   },
 ];
 
-const starPoints = [[30,99,.9],[65,56,.8],[113,144,.8],[237,93,1.2],[270,54,1.3],[258,63,.75],[254,127,.9]];
-const starfield = starPoints.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
 const content = groups.map(({ title, accent, delay, diagram }, i) => `
   <g transform="translate(${i * 300} 0)" style="--beat-delay:${delay}">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="${accent}" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="${c.line}" stroke-opacity=".7"/>
-    <g fill="${accent}" opacity=".66">${starfield}<path d="M257 88h8m-4-4v8" fill="none" stroke="${accent}" stroke-width="1" stroke-linecap="round"/></g>
+    <path d="M257 88h8m-4-4v8" fill="none" stroke="${accent}" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="${accent}"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="${c.ink}">${title}</text>
     ${diagram}
@@ -97,20 +96,9 @@ const panel = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" 
   <title id="title">What I pay attention to</title>
   <desc id="description">Three diagrams show visual hierarchy, clear actions, and the working logic behind an interface.</desc>
   <style>${motion}${focusMotion}</style>
-  <defs>
-    <linearGradient id="surface" x2="0%" y2="100%">
-      <stop stop-color="${c.surface}"/>
-      <stop offset="1" stop-color="${c.paper}"/>
-    </linearGradient>
-    <radialGradient id="about-nebula" cx=".54" cy=".74" r=".6">
-      <stop stop-color="${c.accentSurface}"/>
-      <stop offset=".56" stop-color="${c.accentSurface}" stop-opacity=".36"/>
-      <stop offset="1" stop-color="${c.accentSurface}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="about-clip"><rect x="1" y="1" width="898" height="166" rx="14"/></clipPath>
-  </defs>
-  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="url(#surface)" stroke="${c.line}"/>
-  <rect x="1" y="1" width="898" height="166" fill="url(#about-nebula)" clip-path="url(#about-clip)"/>
+  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="${c.paper}"/>
+  ${galaxyBackground({ width: 900, height: 168, seed: 11, strength: .84 })}
+  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="none" stroke="${c.line}"/>
   <path d="M300 22v124m300-124v124" stroke="${c.line}"/>
   ${content}
 </svg>\n`;

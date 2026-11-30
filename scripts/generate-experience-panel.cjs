@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { themes, adaptiveSvg } = require('./profile-theme.cjs');
+const { galaxyBackground } = require('./galaxy-background.cjs');
 
 const c = themes.light;
 const violet = 'var(--orbit-violet)';
@@ -53,19 +54,11 @@ const art = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" vi
     }
   </style>
   <defs>
-    <radialGradient id="experience-wash" cy=".25" r=".62"><stop stop-color="${c.accentSurface}"/><stop offset="1" stop-color="${c.accentSurface}" stop-opacity="0"/></radialGradient>
     <radialGradient id="experience-node" cx=".3" cy=".2" r=".9"><stop stop-color="${c.accentSurface}"/><stop offset="1" stop-color="${c.surface}"/></radialGradient>
-    <pattern id="experience-stars" width="263" height="108" patternUnits="userSpaceOnUse">
-      <path d="M22 24h7m-3.5-3.5v7m174.5-13h5m-2.5-2.5v5" fill="none" stroke="${c.accent}" stroke-opacity=".38" stroke-linecap="round"/>
-      <g fill="${violet}" opacity=".42"><circle cx="71" cy="35" r="1.2"/><circle cx="179" cy="43" r=".7"/><circle cx="241" cy="76" r="1"/><circle cx="110" cy="84" r=".8"/></g>
-    </pattern>
-    <clipPath id="experience-clip"><rect x="1" y="1" width="898" height="188" rx="14"/></clipPath>
   </defs>
-  <rect x=".5" y=".5" width="899" height="189" rx="15" fill="${c.paper}" stroke="${c.line}"/>
-  <g clip-path="url(#experience-clip)">
-    <rect width="900" height="139" fill="url(#experience-wash)"/>
-    <rect width="900" height="114" fill="url(#experience-stars)"/>
-  </g>
+  <rect x=".5" y=".5" width="899" height="189" rx="15" fill="${c.paper}"/>
+  ${galaxyBackground({ width: 900, height: 190, seed: 27, strength: .8 })}
+  <rect x=".5" y=".5" width="899" height="189" rx="15" fill="none" stroke="${c.line}"/>
   <path d="M61 72 106 54 150 66 268 88 331 49 450 66 553 88 623 46 750 66 815 84 848 62" fill="none" stroke="${violet}" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
   <path d="M300 120v42m300-42v42" fill="none" stroke="${c.line}" stroke-width="1.2"/>
   <g fill="${c.paper}" stroke="${violet}" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="72" r="3"/><circle cx="268" cy="88" r="3"/><circle cx="331" cy="49" r="3"/><circle cx="553" cy="88" r="3"/><circle cx="623" cy="46" r="3"/><circle cx="815" cy="84" r="3"/><circle cx="848" cy="62" r="3"/></g>

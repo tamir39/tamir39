@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import theme from './profile-theme.cjs';
+import galaxy from './galaxy-background.cjs';
 const { themes, motion, adaptiveSvg } = theme;
+const { galaxyBackground } = galaxy;
 const user = 'tamir39';
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
 
@@ -18,6 +20,20 @@ const headerOrbit = 'M488 40a108 28 0 1 1 216 0a108 28 0 1 1 -216 0';
 const moonRing = 'M557 40a39 11 0 0 0 78 0';
 const starPoints = [[480,30,1.4],[498,17,1],[514,56,1.25],[535,25,1],[550,59,1.3],[617,17,1.2],[648,22,1.4],[656,59,1],[686,53,1.2],[711,27,1.3]];
 const chartStars = [[346,351],[641,351],[951,351]];
+
+function paintBackdrop(svg, { colors, animated, adaptive }) {
+  const backdrop = galaxyBackground({
+    width: 1000, height: 658, radius: 10, seed: 27, strength: .78, animated,
+    theme: adaptive ? 'adaptive' : colors === themes.dark ? 'dark' : 'light',
+  });
+  const base = svg.replace(/\r?\n<!-- activity backdrop -->[\s\S]*?<!-- end activity backdrop -->\r?\n/, '');
+  const frame = /(<rect x="\.5" y="\.5" width="999" height="657" rx="10"[^>]*\/>)/;
+  return base.replace(frame, (_, tag) => `${tag}
+<!-- activity backdrop -->
+${backdrop}
+<!-- end activity backdrop -->
+`);
+}
 
 function decorateDashboard(svg, { colors, animated, adaptive }) {
   const trace = (path, color, delay) => animated
@@ -63,7 +79,8 @@ function decorateDashboard(svg, { colors, animated, adaptive }) {
 `;
   // Keep the existing chart and its metadata intact when restyling a saved snapshot.
   const base = svg.replace(/\r?\n<g id="activity-space"[\s\S]*?(?=<\/svg>\s*$)/, '');
-  return base.replace(/<\/svg>(?=\s*$)/, `${artwork.replace(/[ \t]+$/gm, '')}</svg>`);
+  return paintBackdrop(base, { colors, animated, adaptive })
+    .replace(/<\/svg>(?=\s*$)/, `${artwork.replace(/[ \t]+$/gm, '')}</svg>`);
 }
 
 const assetPath = name => new URL(`../assets/${name}.svg`, import.meta.url);

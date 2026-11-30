@@ -26,26 +26,203 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   @keyframes focus-in-turn{0%,33%,100%{opacity:0}11%,22%{opacity:1}}
 }
 </style>
+  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="var(--paper)"/>
+  <g id="galaxy-background" aria-hidden="true" pointer-events="none">
+  <style>:root{--sky:#f2f5ff;--sky-edge:#fafbff;--cloud-violet:#c6b4ef;--cloud-blue:#accef9;--cloud-ice:#a8dbe7;--galaxy-star:#625da9;--galaxy-flare:#415f9f;--galaxy-star-opacity:.42}@media(prefers-color-scheme:dark){:root{--sky:#0b1126;--sky-edge:#080d1e;--cloud-violet:#492b75;--cloud-blue:#284c96;--cloud-ice:#105675;--galaxy-star:#a5c9f9;--galaxy-flare:#cde8ff;--galaxy-star-opacity:.8}}
+@media(prefers-reduced-motion:no-preference){
+  .galaxy-twinkle{animation:galaxy-twinkle 8s ease-in-out infinite;animation-delay:var(--phase)}
+  @keyframes galaxy-twinkle{0%,100%{opacity:.85}47%{opacity:.35}}
+}</style>
   <defs>
-    <linearGradient id="surface" x2="0%" y2="100%">
-      <stop stop-color="var(--surface)"/>
-      <stop offset="1" stop-color="var(--paper)"/>
+    <clipPath id="galaxy-clip"><rect x="1" y="1" width="898" height="166" rx="14"/></clipPath>
+    <linearGradient id="galaxy-sky" x2="100%" y2="100%">
+      <stop stop-color="var(--sky-edge)"/><stop offset=".46" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky-edge)"/>
     </linearGradient>
-    <radialGradient id="about-nebula" cx=".54" cy=".74" r=".6">
-      <stop stop-color="var(--accentSurface)"/>
-      <stop offset=".56" stop-color="var(--accentSurface)" stop-opacity=".36"/>
-      <stop offset="1" stop-color="var(--accentSurface)" stop-opacity="0"/>
+    <radialGradient id="galaxy-violet">
+      <stop stop-color="var(--cloud-violet)"/><stop offset=".53" stop-color="var(--cloud-violet)" stop-opacity=".44"/>
+      <stop offset="1" stop-color="var(--cloud-violet)" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="about-clip"><rect x="1" y="1" width="898" height="166" rx="14"/></clipPath>
+    <radialGradient id="galaxy-blue">
+      <stop stop-color="var(--cloud-blue)"/><stop offset=".53" stop-color="var(--cloud-blue)" stop-opacity=".44"/>
+      <stop offset="1" stop-color="var(--cloud-blue)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="galaxy-ice">
+      <stop stop-color="var(--cloud-ice)"/><stop offset=".53" stop-color="var(--cloud-ice)" stop-opacity=".44"/>
+      <stop offset="1" stop-color="var(--cloud-ice)" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="url(#surface)" stroke="var(--line)"/>
-  <rect x="1" y="1" width="898" height="166" fill="url(#about-nebula)" clip-path="url(#about-clip)"/>
+  <g clip-path="url(#galaxy-clip)" opacity="0.84">
+    <rect width="900" height="168" fill="url(#galaxy-sky)"/>
+    <ellipse rx="495.00000000000006" ry="136.08" fill="url(#galaxy-blue)" opacity="0.59" transform="translate(144 23.520000000000003) rotate(-11)"/>
+    <ellipse rx="495.00000000000006" ry="144.48" fill="url(#galaxy-violet)" opacity="0.94" transform="translate(666 77.28) rotate(-19)"/>
+    <ellipse rx="423" ry="119.28" fill="url(#galaxy-ice)" opacity="0.64" transform="translate(396 168) rotate(-10)"/>
+    <ellipse rx="189" ry="72.24" fill="url(#galaxy-violet)" opacity="0.48" transform="translate(36 141.12) rotate(8)"/>
+    <g style="fill:var(--galaxy-star);opacity:var(--galaxy-star-opacity)">
+      <circle cx="216.3" cy="46.4" r="0.5" opacity="0.25"/>
+      <circle cx="643.7" cy="142.2" r="0.4" opacity="0.67"/>
+      <circle cx="93.3" cy="35.9" r="1.0" opacity="0.38"/>
+      <circle cx="323.4" cy="59.7" r="0.7" opacity="0.62"/>
+      <circle cx="353.2" cy="80.5" r="0.8" opacity="0.46"/>
+      <circle cx="114.1" cy="123.1" r="1.0" opacity="0.22"/>
+      <circle cx="273.4" cy="21.1" r="0.7" opacity="0.23"/>
+      <circle cx="325.3" cy="155.2" r="1.0" opacity="0.67"/>
+      <circle cx="870.5" cy="7.9" r="0.5" opacity="0.70"/>
+      <circle cx="28.7" cy="36.0" r="1.1" opacity="0.31"/>
+      <circle cx="254.5" cy="146.4" r="1.0" opacity="0.81"/>
+      <circle cx="652.9" cy="26.0" r="0.6" opacity="0.59"/>
+      <circle cx="513.7" cy="69.3" r="0.5" opacity="0.60"/>
+      <circle cx="409.9" cy="7.9" r="1.0" opacity="0.29"/>
+      <circle cx="32.0" cy="116.3" r="0.6" opacity="0.58"/>
+      <circle cx="251.7" cy="167.1" r="0.4" opacity="0.31"/>
+      <circle cx="36.3" cy="86.7" r="0.5" opacity="0.41"/>
+      <circle cx="659.0" cy="86.0" r="0.5" opacity="0.55"/>
+      <circle cx="175.5" cy="103.9" r="0.6" opacity="0.30"/>
+      <circle cx="61.3" cy="117.3" r="1.3" opacity="0.22"/>
+      <circle cx="231.4" cy="61.8" r="1.0" opacity="0.42"/>
+      <circle cx="287.1" cy="163.9" r="0.7" opacity="0.66"/>
+      <circle cx="759.7" cy="5.7" r="0.8" opacity="0.45"/>
+      <circle cx="147.0" cy="64.9" r="1.2" opacity="0.52"/>
+      <circle cx="863.1" cy="103.3" r="1.2" opacity="0.35"/>
+      <circle cx="546.4" cy="76.4" r="0.4" opacity="0.64"/>
+      <circle cx="295.6" cy="39.6" r="0.7" opacity="0.63"/>
+      <circle cx="430.7" cy="102.8" r="1.2" opacity="0.61"/>
+      <circle cx="497.4" cy="16.5" r="1.0" opacity="0.66"/>
+      <circle cx="661.3" cy="30.1" r="0.6" opacity="0.43"/>
+      <circle cx="62.0" cy="0.1" r="0.4" opacity="0.26"/>
+      <circle cx="522.5" cy="154.5" r="0.6" opacity="0.45"/>
+      <circle cx="833.6" cy="70.2" r="1.2" opacity="0.70"/>
+      <circle cx="360.1" cy="25.3" r="0.8" opacity="0.52"/>
+      <circle cx="336.6" cy="24.2" r="0.5" opacity="0.54"/>
+      <circle cx="451.4" cy="69.2" r="0.8" opacity="0.59"/>
+      <circle cx="235.6" cy="83.4" r="0.7" opacity="0.61"/>
+      <circle cx="605.7" cy="119.2" r="1.0" opacity="0.69"/>
+      <circle cx="227.3" cy="14.2" r="0.9" opacity="0.61"/>
+      <circle cx="497.1" cy="51.7" r="0.9" opacity="0.25"/>
+      <circle cx="763.0" cy="23.4" r="0.9" opacity="0.83"/>
+      <circle cx="727.4" cy="16.0" r="1.3" opacity="0.75"/>
+      <circle cx="203.3" cy="68.1" r="0.5" opacity="0.84"/>
+      <circle cx="121.1" cy="85.1" r="0.4" opacity="0.62"/>
+      <circle cx="802.7" cy="100.4" r="0.4" opacity="0.71"/>
+      <circle cx="51.5" cy="1.6" r="1.4" opacity="0.55"/>
+      <circle cx="126.7" cy="70.1" r="0.4" opacity="0.30"/>
+      <circle cx="497.7" cy="25.6" r="0.5" opacity="0.38"/>
+      <circle cx="299.5" cy="22.3" r="0.9" opacity="0.62"/>
+      <circle cx="433.2" cy="29.8" r="0.5" opacity="0.65"/>
+      <circle cx="883.2" cy="121.2" r="0.5" opacity="0.62"/>
+      <circle cx="745.6" cy="32.5" r="0.4" opacity="0.22"/>
+      <circle cx="588.1" cy="96.8" r="0.7" opacity="0.59"/>
+      <circle cx="687.5" cy="153.2" r="0.8" opacity="0.45"/>
+      <circle cx="614.1" cy="129.6" r="0.9" opacity="0.28"/>
+      <circle cx="458.9" cy="159.1" r="0.4" opacity="0.35"/>
+      <circle cx="623.9" cy="150.1" r="1.1" opacity="0.43"/>
+      <circle cx="20.5" cy="113.4" r="1.4" opacity="0.81"/>
+      <circle cx="846.8" cy="73.1" r="0.5" opacity="0.41"/>
+      <circle cx="438.5" cy="111.0" r="0.6" opacity="0.50"/>
+      <circle cx="414.3" cy="125.6" r="0.7" opacity="0.38"/>
+      <circle cx="560.6" cy="107.7" r="0.5" opacity="0.84"/>
+      <circle cx="26.4" cy="94.0" r="1.1" opacity="0.35"/>
+      <circle cx="723.2" cy="12.7" r="1.3" opacity="0.65"/>
+      <circle cx="850.0" cy="9.8" r="0.5" opacity="0.50"/>
+      <circle cx="889.9" cy="43.3" r="0.6" opacity="0.56"/>
+      <circle cx="547.2" cy="89.2" r="1.2" opacity="0.26"/>
+      <circle cx="421.1" cy="166.0" r="1.3" opacity="0.35"/>
+      <circle cx="836.3" cy="95.5" r="1.1" opacity="0.72"/>
+      <circle cx="375.2" cy="136.2" r="0.8" opacity="0.24"/>
+      <circle cx="483.2" cy="140.6" r="1.0" opacity="0.50"/>
+      <circle cx="240.8" cy="136.5" r="0.4" opacity="0.81"/>
+      <circle cx="724.3" cy="67.8" r="0.8" opacity="0.23"/>
+      <circle cx="799.8" cy="165.4" r="1.2" opacity="0.51"/>
+      <circle cx="620.3" cy="106.1" r="1.2" opacity="0.41"/>
+      <circle cx="522.6" cy="24.4" r="0.4" opacity="0.28"/>
+      <circle cx="342.1" cy="106.8" r="1.1" opacity="0.77"/>
+      <circle cx="793.8" cy="71.6" r="0.5" opacity="0.40"/>
+      <circle cx="686.9" cy="49.8" r="0.5" opacity="0.24"/>
+      <circle cx="169.7" cy="54.4" r="0.6" opacity="0.68"/>
+      <circle cx="626.2" cy="142.0" r="0.8" opacity="0.83"/>
+      <circle cx="166.5" cy="51.5" r="0.5" opacity="0.65"/>
+      <circle cx="85.1" cy="0.5" r="0.6" opacity="0.60"/>
+      <circle cx="79.9" cy="166.8" r="0.6" opacity="0.46"/>
+      <circle cx="752.5" cy="115.2" r="1.0" opacity="0.22"/>
+      <circle cx="636.5" cy="148.4" r="0.6" opacity="0.51"/>
+      <circle cx="422.6" cy="46.1" r="0.5" opacity="0.53"/>
+      <circle cx="276.0" cy="111.6" r="0.5" opacity="0.47"/>
+      <circle cx="667.8" cy="74.4" r="0.9" opacity="0.77"/>
+      <circle cx="264.1" cy="10.8" r="1.0" opacity="0.34"/>
+      <circle cx="843.1" cy="92.4" r="1.3" opacity="0.77"/>
+      <circle cx="637.8" cy="47.3" r="1.0" opacity="0.79"/>
+      <circle cx="21.0" cy="100.4" r="1.0" opacity="0.54"/>
+      <circle cx="481.4" cy="162.6" r="0.7" opacity="0.40"/>
+      <circle cx="558.4" cy="125.3" r="0.5" opacity="0.58"/>
+      <circle cx="733.2" cy="131.1" r="0.7" opacity="0.72"/>
+      <circle cx="694.2" cy="66.0" r="0.4" opacity="0.31"/>
+      <circle cx="524.4" cy="82.2" r="0.6" opacity="0.22"/>
+      <circle cx="478.8" cy="137.6" r="0.5" opacity="0.37"/>
+      <circle cx="549.0" cy="109.7" r="1.2" opacity="0.81"/>
+      <circle cx="334.1" cy="65.5" r="1.0" opacity="0.44"/>
+      <circle cx="864.1" cy="144.0" r="1.2" opacity="0.58"/>
+      <circle cx="345.2" cy="55.0" r="1.3" opacity="0.42"/>
+      <circle cx="322.8" cy="85.6" r="0.4" opacity="0.32"/>
+      <circle cx="283.2" cy="6.0" r="0.9" opacity="0.21"/>
+      <circle cx="337.3" cy="34.2" r="1.1" opacity="0.32"/>
+      <circle cx="359.5" cy="167.3" r="0.6" opacity="0.31"/>
+      <circle cx="373.8" cy="107.6" r="0.7" opacity="0.44"/>
+      <circle cx="10.9" cy="37.3" r="0.7" opacity="0.46"/>
+      <circle cx="478.4" cy="19.9" r="0.7" opacity="0.26"/>
+      <circle cx="116.5" cy="46.4" r="0.5" opacity="0.23"/>
+      <circle cx="34.2" cy="97.4" r="0.8" opacity="0.49"/>
+      <circle cx="545.2" cy="142.8" r="1.0" opacity="0.41"/>
+      <circle cx="850.2" cy="37.0" r="1.3" opacity="0.65"/>
+      <circle cx="235.1" cy="152.7" r="1.1" opacity="0.39"/>
+      <circle cx="180.5" cy="111.9" r="1.0" opacity="0.55"/>
+      <circle cx="703.5" cy="66.0" r="0.8" opacity="0.29"/>
+      <circle cx="675.6" cy="119.3" r="0.6" opacity="0.59"/>
+      <circle cx="389.0" cy="82.1" r="0.9" opacity="0.39"/>
+      <circle cx="364.6" cy="102.2" r="0.5" opacity="0.82"/>
+      <circle cx="523.9" cy="76.8" r="1.2" opacity="0.72"/>
+      <circle cx="468.5" cy="158.3" r="0.8" opacity="0.62"/>
+      <circle cx="38.5" cy="4.2" r="0.6" opacity="0.58"/>
+      <circle cx="445.1" cy="7.4" r="0.6" opacity="0.41"/>
+      <circle cx="196.6" cy="57.8" r="0.7" opacity="0.81"/>
+      <circle cx="65.0" cy="164.8" r="1.4" opacity="0.82"/>
+      <circle cx="61.8" cy="84.8" r="1.1" opacity="0.79"/>
+      <circle cx="418.8" cy="17.6" r="0.5" opacity="0.58"/>
+      <circle cx="795.3" cy="103.6" r="0.8" opacity="0.79"/>
+      <circle cx="255.2" cy="27.6" r="1.3" opacity="0.25"/>
+      <circle cx="785.5" cy="76.2" r="0.5" opacity="0.37"/>
+      <g transform="translate(304.1 148.2)" opacity=".8" class="galaxy-twinkle" style="--phase:-0.0s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+      <g transform="translate(720.1 30.7)" opacity=".8" class="galaxy-twinkle" style="--phase:-1.7s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+      <g transform="translate(504.2 105.1)" opacity=".8" class="galaxy-twinkle" style="--phase:-3.4s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+      <g transform="translate(375.1 136.1)" opacity=".8" class="galaxy-twinkle" style="--phase:-5.1s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+      <g transform="translate(742.7 106.8)" opacity=".8" class="galaxy-twinkle" style="--phase:-6.8s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+      <g transform="translate(399.9 148.1)" opacity=".8" class="galaxy-twinkle" style="--phase:-8.5s">
+      <path d="M-3.5 0h7M0-3.5v7" fill="none" stroke="var(--galaxy-flare)" stroke-width=".85" stroke-opacity=".62"/>
+      <circle r="1.2" fill="var(--galaxy-flare)"/>
+    </g>
+    </g>
+  </g>
+</g>
+  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="none" stroke="var(--line)"/>
   <path d="M300 22v124m300-124v124" stroke="var(--line)"/>
 
   <g transform="translate(0 0)" style="--beat-delay:0s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--accent)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <g fill="var(--accent)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--accent)" stroke-width="1" stroke-linecap="round"/></g>
+    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--accent)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Visual hierarchy</text>
 
@@ -65,7 +242,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   <g transform="translate(300 0)" style="--beat-delay:-6s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <g fill="var(--orbit-violet)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--orbit-violet)" stroke-width="1" stroke-linecap="round"/></g>
+    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--orbit-violet)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Clear actions</text>
 
@@ -88,7 +265,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   <g transform="translate(600 0)" style="--beat-delay:-3s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--green)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <g fill="var(--green)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--green)" stroke-width="1" stroke-linecap="round"/></g>
+    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--green)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--green)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Working logic</text>
 

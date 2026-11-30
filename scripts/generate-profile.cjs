@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
+const { galaxyBackground } = require('./galaxy-background.cjs');
 
 const c = themes.light;
 const width = 900;
@@ -11,10 +12,11 @@ const spacePalette = `
 }
 `;
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-const write = (name, height, body) => {
+const write = (name, height, seed, body) => {
   const art = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
 <style>${motion}${spacePalette}</style>
 <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="15" fill="${c.paper}" stroke="${c.line}"/>
+${galaxyBackground({ width, height, seed })}
 ${body}
 </svg>`;
   fs.writeFileSync(path.join(__dirname, '../assets', name), adaptiveSvg(art) + '\n');
@@ -36,7 +38,7 @@ const flare = (x, y, size, delay) => `<g class="pulse" style="--delay:${delay}">
 const outerOrbit = 'M520 125a171 81 0 1 1 342 0a171 81 0 1 1 -342 0';
 const frontRing = 'M553 125A138 39 0 0 0 829 125';
 
-write('tamir-orbit-header.svg', 258, `
+write('tamir-orbit-header.svg', 258, 41, `
 <defs>
   <radialGradient id="nebula" cx=".6" cy=".5" r=".6">
     <stop stop-color="var(--nebula)"/>
@@ -56,7 +58,7 @@ write('tamir-orbit-header.svg', 258, `
   </mask>
 </defs>
 <g clip-path="url(#header)">
-  <rect x="457" y="-8" width="472" height="267" fill="url(#nebula)"/>
+  <rect x="457" y="-8" width="472" height="267" fill="url(#nebula)" opacity=".5"/>
   ${stars.map(([x, y, radius]) => star(x, y, radius)).join('\n  ')}
   ${flare(555, 92, 5, '-.7s')}${flare(755, 47, 4, '-1.9s')}${flare(851, 187, 6, '-1s')}
   <g transform="rotate(-20 691 125)">
@@ -93,7 +95,7 @@ const steps = [
   { x: 749, text: 'Refine', icon: 'm-9 0 6 6 11-12', color: c.green },
 ];
 const processRail = 'M41 52C103 63 105 43 151 43S255 22 300 22 404 43 450 43 555 64 600 64 703 43 749 43 821 30 859 34';
-write('tamir-motion-process.svg', 130, `
+write('tamir-motion-process.svg', 130, 17, `
   <path d="${processRail}" fill="none" stroke="var(--violet)" stroke-opacity=".46" stroke-width="1.5" stroke-dasharray="2 5"/>
   ${trace(processRail,c.accent)}
   ${flare(300, 22, 3.5, '-.8s')}${flare(600, 64, 3.5, '-1.8s')}
