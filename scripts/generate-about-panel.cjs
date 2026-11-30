@@ -4,6 +4,8 @@ const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
 
 const c = themes.light;
 const focusMotion = `
+:root{--orbit-violet:#8250df}
+@media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
 .focus-beat{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .focus-beat{animation:focus-in-turn 9s ease-in-out infinite;animation-delay:var(--beat-delay,0s)}
@@ -38,19 +40,19 @@ const groups = [
   },
   {
     title: 'Clear actions',
-    accent: c.accent,
+    accent: 'var(--orbit-violet)',
     delay: '-6s',
     diagram: `
       ${pathLine('M54 100h147', c.line, 2)}
       ${box(42, 87, 26, 26, c.paper, c.line, 6)}
       ${pathLine('M50 96h10m-10 5h8', c.muted)}
-      ${box(115, 86, 34, 28, c.accentSurface, c.accent, 6)}
-      ${pathLine('M124 100h16m-5-5 5 5-5 5', c.accent)}
+      ${box(115, 86, 34, 28, c.paper, 'var(--orbit-violet)', 6)}
+      ${pathLine('M124 100h16m-5-5 5 5-5 5', 'var(--orbit-violet)')}
       ${box(197, 87, 26, 26, c.paper, c.line, 6)}
       ${pathLine('m204 100 4 4 7-8', c.muted)}
       ${indicator(89, 100)}
       ${indicator(174, 100)}
-      <g class="focus-beat" fill="none" stroke="${c.accent}" stroke-width="2">
+      <g class="focus-beat" fill="none" stroke="var(--orbit-violet)" stroke-width="2">
         <path d="M69 100h45m36 0h46"/>
         <rect x="110" y="81" width="44" height="38" rx="9"/>
       </g>
@@ -78,8 +80,13 @@ const groups = [
   },
 ];
 
+const starPoints = [[30,99,.9],[65,56,.8],[113,144,.8],[237,93,1.2],[270,54,1.3],[258,63,.75],[254,127,.9]];
+const starfield = starPoints.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
 const content = groups.map(({ title, accent, delay, diagram }, i) => `
   <g transform="translate(${i * 300} 0)" style="--beat-delay:${delay}">
+    <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="${accent}" stroke-opacity=".25"/>
+    <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="${c.line}" stroke-opacity=".7"/>
+    <g fill="${accent}" opacity=".66">${starfield}<path d="M257 88h8m-4-4v8" fill="none" stroke="${accent}" stroke-width="1" stroke-linecap="round"/></g>
     <circle cx="37" cy="33" r="3" fill="${accent}"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="${c.ink}">${title}</text>
     ${diagram}
@@ -95,8 +102,15 @@ const panel = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" 
       <stop stop-color="${c.surface}"/>
       <stop offset="1" stop-color="${c.paper}"/>
     </linearGradient>
+    <radialGradient id="about-nebula" cx=".54" cy=".74" r=".6">
+      <stop stop-color="${c.accentSurface}"/>
+      <stop offset=".56" stop-color="${c.accentSurface}" stop-opacity=".36"/>
+      <stop offset="1" stop-color="${c.accentSurface}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="about-clip"><rect x="1" y="1" width="898" height="166" rx="14"/></clipPath>
   </defs>
   <rect x=".5" y=".5" width="899" height="167" rx="15" fill="url(#surface)" stroke="${c.line}"/>
+  <rect x="1" y="1" width="898" height="166" fill="url(#about-nebula)" clip-path="url(#about-clip)"/>
   <path d="M300 22v124m300-124v124" stroke="${c.line}"/>
   ${content}
 </svg>\n`;

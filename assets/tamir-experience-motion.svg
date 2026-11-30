@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="experience-title">
   <title id="experience-title">Twohearts Technology, F&amp;B Track winner, and Panic Hub</title>
   <style>:root{--paper:#ffffff;--ink:#1f2328;--muted:#59636e;--accent:#0969da;--line:#d1d9e0;--surface:#f6f8fa;--green:#1a7f37;--accentSurface:#ddf4ff;--level-0:#ebedf0;--level-1:#9be9a8;--level-2:#40c463;--level-3:#30a14e;--level-4:#216e39}@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--line:#3d444d;--surface:#151b23;--green:#3fb950;--accentSurface:#121d2f;--level-0:#161b22;--level-1:#0e4429;--level-2:#006d32;--level-3:#26a641;--level-4:#39d353}}
+    :root{--orbit-violet:#8250df}
+    @media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
     text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
     .echo{opacity:0;transform-box:fill-box;transform-origin:center}
     @media(prefers-reduced-motion:no-preference){
@@ -9,20 +11,26 @@
     }
   </style>
   <defs>
-    <pattern id="experience-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="var(--line)"/></pattern>
-    <linearGradient id="experience-wash" x2="0" y2="1"><stop stop-color="var(--accentSurface)" stop-opacity=".56"/><stop offset="1" stop-color="var(--paper)" stop-opacity="0"/></linearGradient>
+    <radialGradient id="experience-wash" cy=".25" r=".62"><stop stop-color="var(--accentSurface)"/><stop offset="1" stop-color="var(--accentSurface)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="experience-node" cx=".3" cy=".2" r=".9"><stop stop-color="var(--accentSurface)"/><stop offset="1" stop-color="var(--surface)"/></radialGradient>
+    <pattern id="experience-stars" width="263" height="108" patternUnits="userSpaceOnUse">
+      <path d="M22 24h7m-3.5-3.5v7m174.5-13h5m-2.5-2.5v5" fill="none" stroke="var(--accent)" stroke-opacity=".38" stroke-linecap="round"/>
+      <g fill="var(--orbit-violet)" opacity=".42"><circle cx="71" cy="35" r="1.2"/><circle cx="179" cy="43" r=".7"/><circle cx="241" cy="76" r="1"/><circle cx="110" cy="84" r=".8"/></g>
+    </pattern>
     <clipPath id="experience-clip"><rect x="1" y="1" width="898" height="188" rx="14"/></clipPath>
   </defs>
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="var(--paper)" stroke="var(--line)"/>
   <g clip-path="url(#experience-clip)">
-    <rect width="900" height="112" fill="url(#experience-wash)"/>
-    <rect width="900" height="106" fill="url(#experience-grid)" opacity=".76"/>
+    <rect width="900" height="139" fill="url(#experience-wash)"/>
+    <rect width="900" height="114" fill="url(#experience-stars)"/>
   </g>
-  <path d="M75 66H825M300 120v42m300-42v42" fill="none" stroke="var(--line)" stroke-width="1.2"/>
-  <g fill="var(--paper)" stroke="var(--line)" stroke-width="1.2"><circle cx="75" cy="66" r="3"/><circle cx="300" cy="66" r="3"/><circle cx="600" cy="66" r="3"/><circle cx="825" cy="66" r="3"/></g>
+  <path d="M61 72 106 54 150 66 268 88 331 49 450 66 553 88 623 46 750 66 815 84 848 62" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M300 120v42m300-42v42" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+  <g fill="var(--paper)" stroke="var(--orbit-violet)" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="72" r="3"/><circle cx="268" cy="88" r="3"/><circle cx="331" cy="49" r="3"/><circle cx="553" cy="88" r="3"/><circle cx="623" cy="46" r="3"/><circle cx="815" cy="84" r="3"/><circle cx="848" cy="62" r="3"/></g>
 
   <g transform="translate(150 66)">
-    <circle cx="0" cy="0" r="39" fill="var(--surface)" stroke="var(--line)"/>
+    <circle cx="0" cy="0" r="47" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-dasharray="3 4"/>
+    <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
     <circle class="echo" r="39" fill="none" stroke="var(--accent)" stroke-width="1.8" style="--offset:-0s"/>
     <circle cx="0" cy="0" r="29" fill="var(--paper)" stroke="var(--accent)" stroke-opacity=".48"/>
     <g stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="-17" y="-13" width="34" height="26" rx="4"/><path d="M-17-6h34M-7-6v19m5-13h13m-13 6h9"/></g>
@@ -31,7 +39,8 @@
   </g>
 
   <g transform="translate(450 66)">
-    <circle cx="0" cy="0" r="39" fill="var(--surface)" stroke="var(--line)"/>
+    <circle cx="0" cy="0" r="47" fill="none" stroke="var(--green)" stroke-opacity=".24" stroke-dasharray="3 4"/>
+    <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
     <circle class="echo" r="39" fill="none" stroke="var(--green)" stroke-width="1.8" style="--offset:-2.4s"/>
     <circle cx="0" cy="0" r="29" fill="var(--paper)" stroke="var(--green)" stroke-opacity=".48"/>
     <g stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-10-13h20v8c0 6-4 10-10 10S-10 1-10-5v-8Zm0 3h-6v3a7 7 0 0 0 7 7m19-10h6v3a7 7 0 0 1-7 7M0 5v8m-8 0H8"/></g>
@@ -40,7 +49,8 @@
   </g>
 
   <g transform="translate(750 66)">
-    <circle cx="0" cy="0" r="39" fill="var(--surface)" stroke="var(--line)"/>
+    <circle cx="0" cy="0" r="47" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-dasharray="3 4"/>
+    <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
     <circle class="echo" r="39" fill="none" stroke="var(--accent)" stroke-width="1.8" style="--offset:-4.8s"/>
     <circle cx="0" cy="0" r="29" fill="var(--paper)" stroke="var(--accent)" stroke-opacity=".48"/>
     <g stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="-17" y="-13" width="34" height="26" rx="4"/><path d="M-17-6h34M-10 8v-4m7 4V0m7 8V3m7 5V-2"/></g>

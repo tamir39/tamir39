@@ -1,5 +1,5 @@
 <p>
-  <img src="./assets/tamir-identity-motion.svg" width="100%" alt="Tamir · Phí Vương Tường Tâm. Frontend developer and UI/UX designer." />
+  <img src="./assets/tamir-orbit-header.svg" width="100%" alt="Tamir · Phí Vương Tường Tâm. Frontend developer and UI/UX designer." />
 </p>
 
 **Frontend developer & UI/UX designer** · Phí Vương Tường Tâm

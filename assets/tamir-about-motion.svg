@@ -18,6 +18,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
 }
 
+:root{--orbit-violet:#8250df}
+@media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
 .focus-beat{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .focus-beat{animation:focus-in-turn 9s ease-in-out infinite;animation-delay:var(--beat-delay,0s)}
@@ -29,11 +31,21 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
       <stop stop-color="var(--surface)"/>
       <stop offset="1" stop-color="var(--paper)"/>
     </linearGradient>
+    <radialGradient id="about-nebula" cx=".54" cy=".74" r=".6">
+      <stop stop-color="var(--accentSurface)"/>
+      <stop offset=".56" stop-color="var(--accentSurface)" stop-opacity=".36"/>
+      <stop offset="1" stop-color="var(--accentSurface)" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="about-clip"><rect x="1" y="1" width="898" height="166" rx="14"/></clipPath>
   </defs>
   <rect x=".5" y=".5" width="899" height="167" rx="15" fill="url(#surface)" stroke="var(--line)"/>
+  <rect x="1" y="1" width="898" height="166" fill="url(#about-nebula)" clip-path="url(#about-clip)"/>
   <path d="M300 22v124m300-124v124" stroke="var(--line)"/>
 
   <g transform="translate(0 0)" style="--beat-delay:0s">
+    <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--accent)" stroke-opacity=".25"/>
+    <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
+    <g fill="var(--accent)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--accent)" stroke-width="1" stroke-linecap="round"/></g>
     <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Visual hierarchy</text>
 
@@ -51,26 +63,32 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
     <path class="focus-beat" d="M34 153h233" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
   </g>
   <g transform="translate(300 0)" style="--beat-delay:-6s">
-    <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
+    <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".25"/>
+    <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
+    <g fill="var(--orbit-violet)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--orbit-violet)" stroke-width="1" stroke-linecap="round"/></g>
+    <circle cx="37" cy="33" r="3" fill="var(--orbit-violet)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Clear actions</text>
 
       <path d="M54 100h147" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <rect x="42" y="87" width="26" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
       <path d="M50 96h10m-10 5h8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <rect x="115" y="86" width="34" height="28" rx="6" fill="var(--accentSurface)" stroke="var(--accent)"/>
-      <path d="M124 100h16m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="115" y="86" width="34" height="28" rx="6" fill="var(--paper)" stroke="var(--orbit-violet)"/>
+      <path d="M124 100h16m-5-5 5 5-5 5" fill="none" stroke="var(--orbit-violet)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
       <rect x="197" y="87" width="26" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
       <path d="m204 100 4 4 7-8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="89" cy="100" r="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
       <circle cx="174" cy="100" r="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
-      <g class="focus-beat" fill="none" stroke="var(--accent)" stroke-width="2">
+      <g class="focus-beat" fill="none" stroke="var(--orbit-violet)" stroke-width="2">
         <path d="M69 100h45m36 0h46"/>
         <rect x="110" y="81" width="44" height="38" rx="9"/>
       </g>
 
-    <path class="focus-beat" d="M34 153h233" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+    <path class="focus-beat" d="M34 153h233" stroke="var(--orbit-violet)" stroke-width="2" stroke-linecap="round"/>
   </g>
   <g transform="translate(600 0)" style="--beat-delay:-3s">
+    <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--green)" stroke-opacity=".25"/>
+    <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
+    <g fill="var(--green)" opacity=".66"><circle cx="30" cy="99" r="0.9"/><circle cx="65" cy="56" r="0.8"/><circle cx="113" cy="144" r="0.8"/><circle cx="237" cy="93" r="1.2"/><circle cx="270" cy="54" r="1.3"/><circle cx="258" cy="63" r="0.75"/><circle cx="254" cy="127" r="0.9"/><path d="M257 88h8m-4-4v8" fill="none" stroke="var(--green)" stroke-width="1" stroke-linecap="round"/></g>
     <circle cx="37" cy="33" r="3" fill="var(--green)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Working logic</text>
 
