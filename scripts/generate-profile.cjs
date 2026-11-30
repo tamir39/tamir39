@@ -36,38 +36,34 @@ const stars = [
 const star = (x, y, radius) => `<circle cx="${x}" cy="${y}" r="${radius}" fill="var(--starlight)" opacity=".54"/>`;
 const flare = (x, y, size, delay) => `<g class="pulse" style="--delay:${delay}"><path d="M${x - size} ${y}h${size * 2}M${x} ${y - size}v${size * 2}" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.7" fill="var(--starlight)"/></g>`;
 // Draw the symbols as paths so the same marks render without emoji fonts.
-const zodiac = [
-  ['Aries', 'M0 7V0C0-11-10-9-8-3M0 0C0-11 10-9 8-3'],
-  ['Taurus', 'M5 2A5 5 0 1 1-5 2A5 5 0 1 1 5 2ZM-8-8C-7-3-3-3 0-3S7-3 8-8'],
-  ['Gemini', 'M-7-7Q0-4 7-7M-7 7Q0 4 7 7M-3-5.5V5.5M3-5.5V5.5'],
-  ['Cancer', 'M-8-2C-6-7 3-8 8-4M8 2C6 7-3 8-8 4M-3-2a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0M8 2a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0'],
-  ['Leo', 'M-2 1a3.5 3.5 0 1 0-7 0a3.5 3.5 0 1 0 7 0c-3-4-3-9 2-9c8 0 1 9 3 13c1 2 4 3 6 0'],
-  ['Virgo', 'M-9-6q3 0 3 4v7m0-7q0-4 3-4t3 4v7m0-7q0-4 3-4c5 0 1 13 6 13m-9 1c7-2 12-9 8-10c-3-1-5 3-4 5'],
-  ['Libra', 'M-9 6H9M-9 1h5a4.5 4.5 0 1 1 8 0h5'],
-  ['Scorpio', 'M-9-6q3 0 3 4v7m0-7q0-4 3-4t3 4v7m0-7q0-4 3-4t3 4v6q0 4 4 3m-4-2l4 2-3 3'],
-  ['Sagittarius', 'M-7 7L8-8H1m7 0v7M-6-2l8 8'],
-  ['Capricorn', 'M-9-6q4 0 5 9q1-2 2-6q1-5 4-4q3 1 1 9q-2 7 2 6q5-1 4-5q-1-3-5-2l-5 2'],
-  ['Aquarius', 'M-9-3l4-4 3 3 4-3 3 3 4-3M-9 4l4-4 3 3 4-3 3 3 4-3'],
-  ['Pisces', 'M-7-8q9 8 0 16M7-8q-9 8 0 16M-10 0H10'],
-];
+const zodiac = {
+  Leo: ['Leo', 'M-2 1a3.5 3.5 0 1 0-7 0a3.5 3.5 0 1 0 7 0c-3-4-3-9 2-9c8 0 1 9 3 13c1 2 4 3 6 0'],
+  Libra: ['Libra', 'M-9 6H9M-9 1h5a4.5 4.5 0 1 1 8 0h5'],
+  Sagittarius: ['Sagittarius', 'M-7 7L8-8H1m7 0v7M-6-2l8 8'],
+  Aquarius: ['Aquarius', 'M-9-3l4-4 3 3 4-3 3 3 4-3M-9 4l4-4 3 3 4-3 3 3 4-3'],
+};
 const zodiacInk = 'var(--zodiac)';
-const wheelCenter = { x: 691, y: 125 };
-const position = (radius, angle) => [
-  (wheelCenter.x + radius * Math.cos(angle)).toFixed(2),
-  (wheelCenter.y + radius * Math.sin(angle)).toFixed(2),
-];
-const wheelTicks = Array.from({ length: 48 }, (_, index) => {
-  const angle = (index / 48 - .25) * 2 * Math.PI;
-  return `M${position(115, angle).join(' ')}L${position(index % 4 === 0 ? 108 : 112, angle).join(' ')}`;
-}).join('');
-const wheelSymbols = zodiac.map(([sign, icon], index) => {
-  const [x, y] = position(96, (index / 12 - .25) * 2 * Math.PI);
-  return `<g transform="translate(${x} ${y})"><title>${sign}</title>${line(icon, zodiacInk, 1.65)}</g>`;
-}).join('\n  ');
-const wheelHighlight = 'M691 10a115 115 0 1 1 0 230a115 115 0 1 1 0-230';
 const frontRing = 'M553 125A138 39 0 0 0 829 125';
+const ecliptic = 'M527 146a185 88 0 1 1 370 0a185 88 0 1 1-370 0';
+// A stylized Leo outline, with the sickle joined to the tail triangle.
+// https://science.nasa.gov/solar-system/skywatching/night-sky-network/celestial-wonders-in-leo/
+const leoOutline = 'M491 117 531 83 541 114Z M531 83 611 81 M541 114 606 137 599 106 611 81 616 53 594 41 568 57';
+const leoStars = [
+  [491,117,2.6], [531,83,1.7], [541,114,2], [606,137,3.5], [599,106,1.6],
+  [611,81,2.3], [616,53,1.5], [594,41,2], [568,57,1.7],
+];
+const orbitSigns = [
+  { x: 676, y: 61, sign: zodiac.Leo },
+  { x: 871, y: 77, sign: zodiac.Libra },
+  { x: 552, y: 222, sign: zodiac.Aquarius },
+];
+const orbitGlyphs = orbitSigns.map(({ x, y, sign: [name, glyph] }) => `<g transform="translate(${x} ${y})">
+    <title>${name}</title>
+    <circle r="13" fill="${c.paper}" fill-opacity=".8" stroke="${zodiacInk}" stroke-opacity=".36"/>
+    ${line(glyph, zodiacInk, 1.6)}
+  </g>`).join('\n  ');
 
-write('tamir-zodiac-header.svg', 258, 41, `
+write('tamir-constellation-header.svg', 258, 41, `
 <defs>
   <radialGradient id="nebula" cx=".6" cy=".5" r=".6">
     <stop stop-color="var(--nebula)"/>
@@ -80,6 +76,12 @@ write('tamir-zodiac-header.svg', 258, 41, `
     <stop offset="1" stop-color="var(--planet-dark)"/>
   </radialGradient>
   <linearGradient id="ring"><stop stop-color="${c.accent}"/><stop offset=".55" stop-color="var(--starlight)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+  <linearGradient id="leo-connections" x2="1" y2=".35">
+    <stop stop-color="${zodiacInk}" stop-opacity=".64"/><stop offset="1" stop-color="var(--starlight)" stop-opacity=".8"/>
+  </linearGradient>
+  <radialGradient id="leo-glow">
+    <stop stop-color="${zodiacInk}" stop-opacity=".62"/><stop offset="1" stop-color="${zodiacInk}" stop-opacity="0"/>
+  </radialGradient>
   <clipPath id="planet-disc"><circle cx="691" cy="125" r="71"/></clipPath>
   <clipPath id="header"><rect x="1" y="1" width="898" height="256" rx="14"/></clipPath>
   <mask id="brand" x="326" y="93" width="76" height="76" maskUnits="userSpaceOnUse" style="mask-type:alpha">
@@ -89,13 +91,21 @@ write('tamir-zodiac-header.svg', 258, 41, `
 <g clip-path="url(#header)">
   <rect x="457" y="-8" width="472" height="267" fill="url(#nebula)" opacity=".5"/>
   ${stars.map(([x, y, radius]) => star(x, y, radius)).join('\n  ')}
-  ${flare(555, 92, 5, '-.7s')}${flare(827, 47, 4, '-1.9s')}${flare(851, 187, 6, '-1s')}
-  <circle cx="691" cy="125" r="115" fill="none" stroke="${zodiacInk}" stroke-opacity=".48"/>
-  <circle cx="691" cy="125" r="80" fill="none" stroke="${zodiacInk}" stroke-opacity=".35"/>
-  <path d="${wheelTicks}" fill="none" stroke="${zodiacInk}" stroke-opacity=".62"/>
-  ${trace(wheelHighlight, zodiacInk, '-1.8s')}
-  ${wheelSymbols}
-  <g transform="translate(691 125) scale(.52) translate(-691 -125)">
+  ${flare(553, 168, 4, '-.7s')}${flare(823, 39, 4, '-1.9s')}${flare(842, 205, 5, '-1s')}
+  <g transform="rotate(-16 712 146)">
+    <path d="${ecliptic}" fill="none" stroke="${zodiacInk}" stroke-opacity=".47" stroke-dasharray="1.5 6" stroke-linecap="round"/>
+    ${trace(ecliptic, zodiacInk, '-1.8s')}
+  </g>
+  <g>
+    <title>Leo constellation</title>
+    <path d="${leoOutline}" fill="none" stroke="url(#leo-connections)" stroke-width="1.4" stroke-linejoin="round"/>
+    ${leoStars.map(([x, y, radius], index) => `<g class="pulse" style="--delay:-${(index * .4).toFixed(1)}s">
+      <circle cx="${x}" cy="${y}" r="${(radius * 3.6).toFixed(2)}" fill="url(#leo-glow)"/>
+      <circle cx="${x}" cy="${y}" r="${radius}" fill="${zodiacInk}"/>
+    </g>`).join('\n    ')}
+    ${line('M598 137h16m-8-8v16', zodiacInk, 1.25)}
+  </g>
+  <g transform="translate(723 135) scale(.85) translate(-691 -125)">
   <g transform="rotate(-20 691 125)">
     <ellipse cx="691" cy="125" rx="138" ry="39" fill="none" stroke="url(#ring)" stroke-width="4" opacity=".63"/>
     <ellipse cx="691" cy="125" rx="151" ry="46" fill="none" stroke="var(--starlight)" opacity=".44"/>
@@ -114,7 +124,8 @@ write('tamir-zodiac-header.svg', 258, 41, `
     ${trace(frontRing, 'var(--planet-light)', '-2.5s')}
   </g>
   </g>
-  <circle class="pulse" cx="823" cy="155" r="7" fill="url(#planet)" stroke="var(--starlight)" style="--delay:-1.2s"/>
+  ${orbitGlyphs}
+  <circle class="pulse" cx="837" cy="151" r="8" fill="url(#planet)" stroke="var(--starlight)" style="--delay:-1.2s"/>
 </g>
 <path d="M45 61H72" stroke="${c.accent}" stroke-width="3" stroke-linecap="round"/>
 <text class="mono" x="83" y="67" font-size="18" font-weight="650" letter-spacing="2" fill="${c.accent}">@tamir39</text>
@@ -130,9 +141,9 @@ const steps = [
 ];
 const processRail = 'M41 52C103 63 105 43 151 43S255 22 300 22 404 43 450 43 555 64 600 64 703 43 749 43 821 30 859 34';
 const processSigns = [
-  { x: 300, y: 22, sign: zodiac[6] },
-  { x: 600, y: 64, sign: zodiac[8] },
-  { x: 842, y: 31, sign: zodiac[10] },
+  { x: 300, y: 22, sign: zodiac.Libra },
+  { x: 600, y: 64, sign: zodiac.Sagittarius },
+  { x: 842, y: 31, sign: zodiac.Aquarius },
 ];
 write('tamir-zodiac-process.svg', 130, 17, `
   <path d="${processRail}" fill="none" stroke="var(--violet)" stroke-opacity=".46" stroke-width="1.5" stroke-dasharray="2 5"/>

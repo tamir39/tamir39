@@ -307,6 +307,12 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
     <stop offset="1" stop-color="var(--planet-dark)"/>
   </radialGradient>
   <linearGradient id="ring"><stop stop-color="var(--accent)"/><stop offset=".55" stop-color="var(--starlight)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient>
+  <linearGradient id="leo-connections" x2="1" y2=".35">
+    <stop stop-color="var(--zodiac)" stop-opacity=".64"/><stop offset="1" stop-color="var(--starlight)" stop-opacity=".8"/>
+  </linearGradient>
+  <radialGradient id="leo-glow">
+    <stop stop-color="var(--zodiac)" stop-opacity=".62"/><stop offset="1" stop-color="var(--zodiac)" stop-opacity="0"/>
+  </radialGradient>
   <clipPath id="planet-disc"><circle cx="691" cy="125" r="71"/></clipPath>
   <clipPath id="header"><rect x="1" y="1" width="898" height="256" rx="14"/></clipPath>
   <mask id="brand" x="326" y="93" width="76" height="76" maskUnits="userSpaceOnUse" style="mask-type:alpha">
@@ -337,24 +343,53 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   <circle cx="855" cy="112" r="1.5" fill="var(--starlight)" opacity=".54"/>
   <circle cx="869" cy="178" r="1" fill="var(--starlight)" opacity=".54"/>
   <circle cx="871" cy="34" r="1" fill="var(--starlight)" opacity=".54"/>
-  <g class="pulse" style="--delay:-.7s"><path d="M550 92h10M555 87v10" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="555" cy="92" r="1.7" fill="var(--starlight)"/></g><g class="pulse" style="--delay:-1.9s"><path d="M823 47h8M827 43v8" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="827" cy="47" r="1.7" fill="var(--starlight)"/></g><g class="pulse" style="--delay:-1s"><path d="M845 187h12M851 181v12" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="851" cy="187" r="1.7" fill="var(--starlight)"/></g>
-  <circle cx="691" cy="125" r="115" fill="none" stroke="var(--zodiac)" stroke-opacity=".48"/>
-  <circle cx="691" cy="125" r="80" fill="none" stroke="var(--zodiac)" stroke-opacity=".35"/>
-  <path d="M691.00 10.00L691.00 17.00M706.01 10.98L705.62 13.96M720.76 13.92L719.99 16.82M735.01 18.75L733.86 21.53M748.50 25.41L745.00 31.47M761.01 33.76L759.18 36.14M772.32 43.68L770.20 45.80M782.24 54.99L779.86 56.82M790.59 67.50L784.53 71.00M797.25 80.99L794.47 82.14M802.08 95.24L799.18 96.01M805.02 109.99L802.04 110.38M806.00 125.00L799.00 125.00M805.02 140.01L802.04 139.62M802.08 154.76L799.18 153.99M797.25 169.01L794.47 167.86M790.59 182.50L784.53 179.00M782.24 195.01L779.86 193.18M772.32 206.32L770.20 204.20M761.01 216.24L759.18 213.86M748.50 224.59L745.00 218.53M735.01 231.25L733.86 228.47M720.76 236.08L719.99 233.18M706.01 239.02L705.62 236.04M691.00 240.00L691.00 233.00M675.99 239.02L676.38 236.04M661.24 236.08L662.01 233.18M646.99 231.25L648.14 228.47M633.50 224.59L637.00 218.53M620.99 216.24L622.82 213.86M609.68 206.32L611.80 204.20M599.76 195.01L602.14 193.18M591.41 182.50L597.47 179.00M584.75 169.01L587.53 167.86M579.92 154.76L582.82 153.99M576.98 140.01L579.96 139.62M576.00 125.00L583.00 125.00M576.98 109.99L579.96 110.38M579.92 95.24L582.82 96.01M584.75 80.99L587.53 82.14M591.41 67.50L597.47 71.00M599.76 54.99L602.14 56.82M609.68 43.68L611.80 45.80M620.99 33.76L622.82 36.14M633.50 25.41L637.00 31.47M646.99 18.75L648.14 21.53M661.24 13.92L662.01 16.82M675.99 10.98L676.38 13.96" fill="none" stroke="var(--zodiac)" stroke-opacity=".62"/>
-  <path class="trace" d="M691 10a115 115 0 1 1 0 230a115 115 0 1 1 0-230" pathLength="1" fill="none" stroke="var(--zodiac)" stroke-width="3" stroke-linecap="round" style="--delay:-1.8s"/>
-  <g transform="translate(691.00 29.00)"><title>Aries</title><path d="M0 7V0C0-11-10-9-8-3M0 0C0-11 10-9 8-3" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(739.00 41.86)"><title>Taurus</title><path d="M5 2A5 5 0 1 1-5 2A5 5 0 1 1 5 2ZM-8-8C-7-3-3-3 0-3S7-3 8-8" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(774.14 77.00)"><title>Gemini</title><path d="M-7-7Q0-4 7-7M-7 7Q0 4 7 7M-3-5.5V5.5M3-5.5V5.5" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(787.00 125.00)"><title>Cancer</title><path d="M-8-2C-6-7 3-8 8-4M8 2C6 7-3 8-8 4M-3-2a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0M8 2a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(774.14 173.00)"><title>Leo</title><path d="M-2 1a3.5 3.5 0 1 0-7 0a3.5 3.5 0 1 0 7 0c-3-4-3-9 2-9c8 0 1 9 3 13c1 2 4 3 6 0" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(739.00 208.14)"><title>Virgo</title><path d="M-9-6q3 0 3 4v7m0-7q0-4 3-4t3 4v7m0-7q0-4 3-4c5 0 1 13 6 13m-9 1c7-2 12-9 8-10c-3-1-5 3-4 5" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(691.00 221.00)"><title>Libra</title><path d="M-9 6H9M-9 1h5a4.5 4.5 0 1 1 8 0h5" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(643.00 208.14)"><title>Scorpio</title><path d="M-9-6q3 0 3 4v7m0-7q0-4 3-4t3 4v7m0-7q0-4 3-4t3 4v6q0 4 4 3m-4-2l4 2-3 3" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(607.86 173.00)"><title>Sagittarius</title><path d="M-7 7L8-8H1m7 0v7M-6-2l8 8" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(595.00 125.00)"><title>Capricorn</title><path d="M-9-6q4 0 5 9q1-2 2-6q1-5 4-4q3 1 1 9q-2 7 2 6q5-1 4-5q-1-3-5-2l-5 2" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(607.86 77.00)"><title>Aquarius</title><path d="M-9-3l4-4 3 3 4-3 3 3 4-3M-9 4l4-4 3 3 4-3 3 3 4-3" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(643.00 41.86)"><title>Pisces</title><path d="M-7-8q9 8 0 16M7-8q-9 8 0 16M-10 0H10" fill="none" stroke="var(--zodiac)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <g transform="translate(691 125) scale(.52) translate(-691 -125)">
+  <g class="pulse" style="--delay:-.7s"><path d="M549 168h8M553 164v8" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="553" cy="168" r="1.7" fill="var(--starlight)"/></g><g class="pulse" style="--delay:-1.9s"><path d="M819 39h8M823 35v8" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="823" cy="39" r="1.7" fill="var(--starlight)"/></g><g class="pulse" style="--delay:-1s"><path d="M837 205h10M842 200v10" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="842" cy="205" r="1.7" fill="var(--starlight)"/></g>
+  <g transform="rotate(-16 712 146)">
+    <path d="M527 146a185 88 0 1 1 370 0a185 88 0 1 1-370 0" fill="none" stroke="var(--zodiac)" stroke-opacity=".47" stroke-dasharray="1.5 6" stroke-linecap="round"/>
+    <path class="trace" d="M527 146a185 88 0 1 1 370 0a185 88 0 1 1-370 0" pathLength="1" fill="none" stroke="var(--zodiac)" stroke-width="3" stroke-linecap="round" style="--delay:-1.8s"/>
+  </g>
+  <g>
+    <title>Leo constellation</title>
+    <path d="M491 117 531 83 541 114Z M531 83 611 81 M541 114 606 137 599 106 611 81 616 53 594 41 568 57" fill="none" stroke="url(#leo-connections)" stroke-width="1.4" stroke-linejoin="round"/>
+    <g class="pulse" style="--delay:-0.0s">
+      <circle cx="491" cy="117" r="9.36" fill="url(#leo-glow)"/>
+      <circle cx="491" cy="117" r="2.6" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-0.4s">
+      <circle cx="531" cy="83" r="6.12" fill="url(#leo-glow)"/>
+      <circle cx="531" cy="83" r="1.7" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-0.8s">
+      <circle cx="541" cy="114" r="7.20" fill="url(#leo-glow)"/>
+      <circle cx="541" cy="114" r="2" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-1.2s">
+      <circle cx="606" cy="137" r="12.60" fill="url(#leo-glow)"/>
+      <circle cx="606" cy="137" r="3.5" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-1.6s">
+      <circle cx="599" cy="106" r="5.76" fill="url(#leo-glow)"/>
+      <circle cx="599" cy="106" r="1.6" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-2.0s">
+      <circle cx="611" cy="81" r="8.28" fill="url(#leo-glow)"/>
+      <circle cx="611" cy="81" r="2.3" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-2.4s">
+      <circle cx="616" cy="53" r="5.40" fill="url(#leo-glow)"/>
+      <circle cx="616" cy="53" r="1.5" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-2.8s">
+      <circle cx="594" cy="41" r="7.20" fill="url(#leo-glow)"/>
+      <circle cx="594" cy="41" r="2" fill="var(--zodiac)"/>
+    </g>
+    <g class="pulse" style="--delay:-3.2s">
+      <circle cx="568" cy="57" r="6.12" fill="url(#leo-glow)"/>
+      <circle cx="568" cy="57" r="1.7" fill="var(--zodiac)"/>
+    </g>
+    <path d="M598 137h16m-8-8v16" fill="none" stroke="var(--zodiac)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(723 135) scale(.85) translate(-691 -125)">
   <g transform="rotate(-20 691 125)">
     <ellipse cx="691" cy="125" rx="138" ry="39" fill="none" stroke="url(#ring)" stroke-width="4" opacity=".63"/>
     <ellipse cx="691" cy="125" rx="151" ry="46" fill="none" stroke="var(--starlight)" opacity=".44"/>
@@ -373,7 +408,22 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
     <path class="trace" d="M553 125A138 39 0 0 0 829 125" pathLength="1" fill="none" stroke="var(--planet-light)" stroke-width="3" stroke-linecap="round" style="--delay:-2.5s"/>
   </g>
   </g>
-  <circle class="pulse" cx="823" cy="155" r="7" fill="url(#planet)" stroke="var(--starlight)" style="--delay:-1.2s"/>
+  <g transform="translate(676 61)">
+    <title>Leo</title>
+    <circle r="13" fill="var(--paper)" fill-opacity=".8" stroke="var(--zodiac)" stroke-opacity=".36"/>
+    <path d="M-2 1a3.5 3.5 0 1 0-7 0a3.5 3.5 0 1 0 7 0c-3-4-3-9 2-9c8 0 1 9 3 13c1 2 4 3 6 0" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(871 77)">
+    <title>Libra</title>
+    <circle r="13" fill="var(--paper)" fill-opacity=".8" stroke="var(--zodiac)" stroke-opacity=".36"/>
+    <path d="M-9 6H9M-9 1h5a4.5 4.5 0 1 1 8 0h5" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(552 222)">
+    <title>Aquarius</title>
+    <circle r="13" fill="var(--paper)" fill-opacity=".8" stroke="var(--zodiac)" stroke-opacity=".36"/>
+    <path d="M-9-3l4-4 3 3 4-3 3 3 4-3M-9 4l4-4 3 3 4-3 3 3 4-3" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle class="pulse" cx="837" cy="151" r="8" fill="url(#planet)" stroke="var(--starlight)" style="--delay:-1.2s"/>
 </g>
 <path d="M45 61H72" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
 <text class="mono" x="83" y="67" font-size="18" font-weight="650" letter-spacing="2" fill="var(--accent)">@tamir39</text>
