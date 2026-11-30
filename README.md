@@ -1,96 +1,32 @@
-<a name="top"></a>
-
-<!-- Each SVG adapts to the embedding page color scheme; no OS-only source selection or GitHub theme URL flags. -->
-
-<p align="center">
+<p>
   <a href="https://tamir39.com/">
-    <img src="./assets/profile-hero-adaptive.svg" width="100%" alt="Tamir — Phí Vương Tường Tâm. Frontend developer and UI/UX designer. Explore my portfolio." />
+    <img src="./assets/tamir-profile-banner.svg" width="100%" alt="Tamir — Phí Vương Tường Tâm. Frontend developer and UI/UX designer." />
   </a>
 </p>
 
-<p align="center">
-  <a href="https://tamir39.com/"><strong>Explore my portfolio ↗</strong></a>
-  &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/">LinkedIn ↗</a>
-  &nbsp; · &nbsp;
-  <a href="https://zuno.page/">Zuno ↗</a>
-</p>
+I design and build interfaces for real products, from the first interaction to the logic that makes it work. I co-founded **100b.studio**, build **Zuno**, and turn what I learn into an open design library called **Interface Atlas**. I study computer science at **Ton Duc Thang University**.
 
-## A little about me
+**[Portfolio ↗](https://tamir39.com/)** · [LinkedIn ↗](https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/) · [Email](mailto:tamphi5002@gmail.com)
 
-<p>
-  <a href="./assets/about-card-adaptive.svg">
-    <img src="./assets/about-card-adaptive.svg" width="100%" alt="Tamir — Phí Vương Tường Tâm. Frontend developer and UI/UX designer at Twohearts Technology; computer science student at Ton Duc Thang University. I connect visual craft, thoughtful user flows and application logic, and explore UI/UX and full-stack development through Zuno." />
-  </a>
-</p>
+## Selected work
 
-## Work & recognition
+<img src="./assets/featured-work.webp" width="100%" alt="100b.studio’s desktop homepage with orange wireframe graphics alongside Zuno’s mobile private Zones interface." />
 
-### Twohearts Technology
+- **[100b.studio ↗](https://100b.studio/)** · Co-founder and frontend developer. Built the studio site’s interactive wireframe hero, animated capability diagrams, and project inquiry flow. [Case study](https://tamir39.com/missions/100b-studio)
+- **[Zuno ↗](https://www.zuno.page/)** · Personal full-stack PWA. Built private Zones with invite flows, shared timelines, reactions, and voting. [Case study](https://tamir39.com/missions/zuno)
+- **[Interface Atlas ↗](https://github.com/tamir39/interface-atlas)** · Open frontend design library. I turn visual references into design briefs for coding agents. The library includes nine draft themes, style labs, and component patterns. [Live previews](https://tamir39.github.io/interface-atlas/)
 
-**Frontend Developer & UI/UX Designer · June 2026–present**
+## Experience & recognition
 
-Dashboard and storefront work spanning UI/UX design, visual refinement, user flows, and frontend integration.
+- **Twohearts Technology** · Previously designed and built dashboard and storefront interfaces, connecting UI and user flows to application logic. Our team won the **F&B track** at Agentic AI Build Week 2026. [Organizer announcement](https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ)
+- **[Panic Hub ↗](https://tamir39.com/missions/panic-hub)** · Built the Godot interface for a hackathon team’s city simulator, making live metrics, policy decisions, and their consequences readable. [Trailer](https://www.youtube.com/watch?v=Vw9_MV7uf-c)
 
-<a href="https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ">
-  <img src="./assets/achievement-adaptive.svg" width="100%" alt="Team achievement: F&B Track winner at Agentic AI Build Week 2026. Twohearts, organized by GenAI Fund and sponsored by KFC Vietnam. View announcement." />
-</a>
-
-<sub>Part of the winning Twohearts team. <a href="https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ">Organizer's announcement ↗</a></sub>
-
-## My own projects
-
-### Zuno
-
-<p>
-  <a href="https://zuno.page/">
-    <img src="./assets/zuno-card-adaptive.svg" width="100%" alt="Zuno — Private spaces. Shared moments. Explore my application." />
-  </a>
-</p>
-
-**[Zuno](https://zuno.page/)** is my personal application: a private social timeline organized into shared spaces called **Zones**. Members share text and images, react to posts, and vote within their space.
-
-It's where I explore the entire product flow—from joining a Zone to sharing and interacting with its timeline—and build experience beyond the frontend.
-
-**Built with:** Next.js · React · TypeScript · Tailwind CSS · Zustand · PostgreSQL · Drizzle ORM
-
-### Interface Atlas
-
-<p>
-  <a href="https://github.com/tamir39/interface-atlas">
-    <img src="./assets/interface-atlas-card-adaptive.svg" width="100%" alt="Interface Atlas — my frontend UI/UX knowledge library. From visual references to project design specifications and reference previews. Explore the repository." />
-  </a>
-</p>
-
-**[Interface Atlas](https://github.com/tamir39/interface-atlas)** is my frontend UI/UX knowledge library. I’m building it to turn visual references into reusable design rules and self-contained project specifications—covering design tokens, typography, component states, motion, accessibility, and source credits.
-
-It reflects how I connect design and engineering: making visual decisions explicit, adapting them to a product’s needs, and checking them in the browser. Its first theme, **Editorial**, is a draft with a light/dark reference preview and documented browser checks.
-
-## Tools behind the work
-
-<p>
-  <a href="./assets/tools-card-adaptive.svg">
-    <img src="./assets/tools-card-adaptive.svg" width="100%" alt="Core frontend: React, TypeScript, Tailwind CSS, Next.js, Vite. Components and motion: shadcn/ui, Radix UI, Motion / Framer Motion. State and data: Zustand, TanStack Query. Growing full-stack experience through Zuno: PostgreSQL and Drizzle ORM." />
-  </a>
-</p>
-
----
-
-<p align="center"><strong>What could we create in your next product?</strong></p>
-<p align="center">
-  <a href="https://tamir39.com/#contact">Let's connect ↗</a>
-  &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/">LinkedIn</a>
-  &nbsp; · &nbsp; <strong>0938 419 071</strong>
-</p>
-<p align="center"><sub>Tamir / A little design, a little code, a little wonder.</sub></p>
+**Tools I reach for** · React, TypeScript, Next.js, Tailwind CSS, Motion, and Figma. For Zuno, I also work with PostgreSQL and Drizzle.
 
 ## GitHub activity
 
-<p>
-  <a href="./assets/github-dashboard-adaptive.svg">
-    <img src="./assets/github-dashboard-adaptive.svg" width="100%" alt="GitHub contribution dashboard: total contributions, commit contributions, pull requests and active days; official contribution heatmap, monthly area chart, language donut, weekday histogram and public repository split." />
-  </a>
-</p>
+<a href="./assets/github-dashboard-static-adaptive.svg">
+  <img src="./assets/github-dashboard-adaptive.svg" width="100%" alt="GitHub activity dashboard with contribution totals, a calendar, monthly and weekday activity charts, and languages across public repositories. Open the still view." />
+</a>
 
-<sub>Dated snapshot of GitHub’s contribution calendar, including aggregate private activity counts. Languages and repository split use public repositories. Motion respects your reduced-motion preference. <a href="https://raw.githubusercontent.com/tamir39/tamir39/main/assets/github-dashboard-static-adaptive.svg">Still view ↗</a></sub>
+<sub>GitHub contribution snapshot. Language counts use public repositories. <a href="./assets/github-dashboard-static-adaptive.svg">Still view ↗</a></sub>
