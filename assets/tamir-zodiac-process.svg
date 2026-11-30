@@ -16,9 +16,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
 }
 
-:root{--nebula:#e9e0fb;--planet-light:#f7f8ff;--planet-mid:#b7b5ef;--planet-dark:#6269bb;--violet:#8250df;--starlight:#5178c2}
+:root{--nebula:#e9e0fb;--planet-light:#f7f8ff;--planet-mid:#b7b5ef;--planet-dark:#6269bb;--violet:#8250df;--starlight:#5178c2;--zodiac:#795126}
 @media(prefers-color-scheme:dark){
-  :root{--nebula:#332656;--planet-light:#b9d6ff;--planet-mid:#7169cb;--planet-dark:#181940;--violet:#a371f7;--starlight:#9ccaff}
+  :root{--nebula:#332656;--planet-light:#b9d6ff;--planet-mid:#7169cb;--planet-dark:#181940;--violet:#a371f7;--starlight:#9ccaff;--zodiac:#f0d0a1}
 }
 </style>
 <rect x=".5" y=".5" width="899" height="129" rx="15" fill="var(--paper)" stroke="var(--line)"/>
@@ -181,7 +181,21 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 
   <path d="M41 52C103 63 105 43 151 43S255 22 300 22 404 43 450 43 555 64 600 64 703 43 749 43 821 30 859 34" fill="none" stroke="var(--violet)" stroke-opacity=".46" stroke-width="1.5" stroke-dasharray="2 5"/>
   <path class="trace" d="M41 52C103 63 105 43 151 43S255 22 300 22 404 43 450 43 555 64 600 64 703 43 749 43 821 30 859 34" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" style="--delay:0s"/>
-  <g class="pulse" style="--delay:-.8s"><path d="M296.5 22h7M300 18.5v7" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="300" cy="22" r="1.7" fill="var(--starlight)"/></g><g class="pulse" style="--delay:-1.8s"><path d="M596.5 64h7M600 60.5v7" stroke="var(--starlight)" stroke-linecap="round"/><circle cx="600" cy="64" r="1.7" fill="var(--starlight)"/></g>
+  <g transform="translate(300 22)">
+    <title>Libra</title>
+    <circle r="14.5" fill="var(--paper)" stroke="var(--zodiac)" stroke-opacity=".5"/>
+    <g class="pulse" style="--delay:-0s"><path d="M-9 6H9M-9 1h5a4.5 4.5 0 1 1 8 0h5" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g transform="translate(600 64)">
+    <title>Sagittarius</title>
+    <circle r="14.5" fill="var(--paper)" stroke="var(--zodiac)" stroke-opacity=".5"/>
+    <g class="pulse" style="--delay:-1s"><path d="M-7 7L8-8H1m7 0v7M-6-2l8 8" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g transform="translate(842 31)">
+    <title>Aquarius</title>
+    <circle r="14.5" fill="var(--paper)" stroke="var(--zodiac)" stroke-opacity=".5"/>
+    <g class="pulse" style="--delay:-2s"><path d="M-9-3l4-4 3 3 4-3 3 3 4-3M-9 4l4-4 3 3 4-3 3 3 4-3" fill="none" stroke="var(--zodiac)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
   <circle cx="56" cy="24" r="1" fill="var(--starlight)" opacity=".54"/><circle cx="250" cy="58" r="1.1" fill="var(--starlight)" opacity=".54"/><circle cx="526" cy="17" r="1" fill="var(--starlight)" opacity=".54"/><circle cx="670" cy="23" r="1.1" fill="var(--starlight)" opacity=".54"/><circle cx="842" cy="61" r="1" fill="var(--starlight)" opacity=".54"/>
   <g transform="translate(151 43)">
     <circle cx="0" cy="0" r="20" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>

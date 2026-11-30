@@ -66,10 +66,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   <rect x=".5" y=".5" width="79" height="79" rx="18" fill="none" stroke="var(--line)"/>
   <g transform="rotate(-24 40 40)">
     <ellipse cx="40" cy="40" rx="35" ry="24" fill="none" stroke="var(--violet)" stroke-opacity=".56" stroke-dasharray="1.8 3.4"/>
-    <path class="trace" d="M5 40a35 24 0 1 1 70 0a35 24 0 1 1-70 0" pathLength="1" fill="none" stroke="var(--star)" stroke-width="2.25" stroke-linecap="round" style="--delay:-1.2s"/>
+    <path class="trace" d="M5 40a35 24 0 1 1 70 0a35 24 0 1 1-70 0" pathLength="1" fill="none" stroke="var(--galaxy-star)" stroke-width="2.25" stroke-linecap="round" style="--delay:-1.2s"/>
   </g>
   <g class="pulse" style="--delay:-1.2s">
-    <path d="M59 14h8m-4-4v8" stroke="var(--star)" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M59 14h8m-4-4v8" stroke="var(--galaxy-star)" stroke-width="1.3" stroke-linecap="round"/>
     <circle cx="17" cy="62" r="1.65" fill="var(--violet)"/>
   </g>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description" x="12" y="12" width="56" height="56">

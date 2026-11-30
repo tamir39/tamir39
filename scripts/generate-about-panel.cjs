@@ -81,14 +81,28 @@ const groups = [
   },
 ];
 
+const zodiacGlyphs = [
+  'M-9-10Q0-6 9-10M-9 10Q0 6 9 10M-5-8v16M5-8v16',
+  'M0 11Q0-11-7-11Q-13-11-9-4M0 11Q0-11 7-11Q13-11 9-4',
+  'M-8-10C-2-5-2 5-8 10M8-10C2-5 2 5 8 10M-10 0h20',
+];
+
+function zodiacMark(glyph, accent, delay) {
+  return `<g transform="translate(267 100)" aria-hidden="true">
+      <circle r="19" fill="${c.paper}" fill-opacity=".45" stroke="${accent}" stroke-opacity=".42"/>
+      <circle class="trace" r="19" pathLength="1" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linecap="round" style="--delay:${delay}"/>
+      ${pathLine(glyph, accent, 1.8)}
+    </g>`;
+}
+
 const content = groups.map(({ title, accent, delay, diagram }, i) => `
   <g transform="translate(${i * 300} 0)" style="--beat-delay:${delay}">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="${accent}" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="${c.line}" stroke-opacity=".7"/>
-    <path d="M257 88h8m-4-4v8" fill="none" stroke="${accent}" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="${accent}"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="${c.ink}">${title}</text>
     ${diagram}
+    ${zodiacMark(zodiacGlyphs[i], accent, delay)}
     <path class="focus-beat" d="M34 153h233" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
   </g>`).join('');
 
@@ -103,4 +117,4 @@ const panel = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" 
   ${content}
 </svg>\n`;
 
-fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-about-motion.svg'), adaptiveSvg(panel).replace(/[ \t]+$/gm, ''));
+fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-zodiac-about.svg'), adaptiveSvg(panel).replace(/[ \t]+$/gm, ''));

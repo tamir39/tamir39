@@ -1,10 +1,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { themes, adaptiveSvg } = require('./profile-theme.cjs');
+const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
 const { galaxyBackground } = require('./galaxy-background.cjs');
 
 const c = themes.light;
 const violet = 'var(--orbit-violet)';
+const constellation = 'M61 75 126 48 225 66 351 86 450 49 554 84 675 66 779 87 839 60';
 const milestones = [
   {
     x: 225,
@@ -39,7 +40,7 @@ const art = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" vi
   <style>
     :root{--orbit-violet:#8250df}
     @media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
-    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    ${motion}
     .echo{opacity:0;transform-box:fill-box;transform-origin:center}
     @media(prefers-reduced-motion:no-preference){
       .echo{animation:experience-echo 7.2s ease-out infinite;animation-delay:var(--offset)}
@@ -52,10 +53,15 @@ const art = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" vi
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="${c.paper}"/>
   ${galaxyBackground({ width: 900, height: 190, seed: 27, strength: .8 })}
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="none" stroke="${c.line}"/>
-  <path d="M61 75 126 48 225 66 351 86 430 45 554 84 675 66 779 87 839 60" fill="none" stroke="${violet}" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="${constellation}" fill="none" stroke="${violet}" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
+  <path class="trace" d="${constellation}" pathLength="1" fill="none" stroke="${violet}" stroke-width="1.8" stroke-linecap="round" style="--delay:-2s"/>
   <path d="M450 120v42" fill="none" stroke="${c.line}" stroke-width="1.2"/>
-  <g fill="${c.paper}" stroke="${violet}" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="75" r="3"/><circle cx="126" cy="48" r="3"/><circle cx="351" cy="86" r="3"/><circle cx="430" cy="45" r="3"/><circle cx="554" cy="84" r="3"/><circle cx="779" cy="87" r="3"/><circle cx="839" cy="60" r="3"/></g>
+  <g fill="${c.paper}" stroke="${violet}" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="75" r="3"/><circle cx="126" cy="48" r="3"/><circle cx="351" cy="86" r="3"/><circle cx="554" cy="84" r="3"/><circle cx="779" cy="87" r="3"/><circle cx="839" cy="60" r="3"/></g>
+  <g transform="translate(450 49)" aria-hidden="true">
+    <circle r="20" fill="${c.paper}" stroke="${violet}" stroke-opacity=".48"/>
+    <path d="M-10 1h6a5 5 0 1 1 8 0h6m-20 5h20" fill="none" stroke="${violet}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   ${markers}
 </svg>\n`;
 
-fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-experience-highlights.svg'), adaptiveSvg(art).replace(/[ \t]+$/gm, ''));
+fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-zodiac-experience.svg'), adaptiveSvg(art).replace(/[ \t]+$/gm, ''));

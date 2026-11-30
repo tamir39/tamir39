@@ -14,12 +14,21 @@ const variants = [
   { name: 'github-dashboard-adaptive', colors: themes.light, animated: true, adaptive: true },
   { name: 'github-dashboard-static-adaptive', colors: themes.light, animated: false, adaptive: true },
 ];
-const lightSpace = '--activity-violet:#8250df;--activity-orbit:#5178c2;--activity-nebula:#e9e0fb;--activity-moon-light:#f7f8ff;--activity-moon-dark:#7873c0';
-const darkSpace = '--activity-violet:#a371f7;--activity-orbit:#9ccaff;--activity-nebula:#332656;--activity-moon-light:#b9d6ff;--activity-moon-dark:#252b64';
-const headerOrbit = 'M488 40a108 28 0 1 1 216 0a108 28 0 1 1 -216 0';
-const moonRing = 'M557 40a39 11 0 0 0 78 0';
-const starPoints = [[480,30,1.4],[498,17,1],[514,56,1.25],[535,25,1],[550,59,1.3],[617,17,1.2],[648,22,1.4],[656,59,1],[686,53,1.2],[711,27,1.3]];
-const chartStars = [[346,351],[641,351],[951,351]];
+const lightSpace = '--activity-violet:#7847c4;--activity-orbit:#4568ad;--activity-nebula:#e2d6fa;--activity-antares:#a05228';
+const darkSpace = '--activity-violet:#b79afb;--activity-orbit:#a9d6ff;--activity-nebula:#38275e;--activity-antares:#ffd19e';
+// The abbreviated Scorpius figure keeps its hooked tail and the bright star Antares.
+const scorpion = 'M652 13 639 25 618 33 596 40 579 48 556 56 533 61 509 58 495 47 498 36 517 29 528 32';
+const claws = 'M657 24 639 25 653 35';
+const starPoints = [
+  [652,13,1.7],[639,25,2],[618,33,1.6],[579,48,1.8],[556,56,1.6],[533,61,2],
+  [509,58,1.55],[495,47,1.55],[498,36,1.7],[517,29,2.2],[528,32,1.5],[657,24,1.5],[653,35,1.5],
+];
+const scorpioGlyph = 'M-9-7V7m0-10c1-5 7-5 7 0V7m0-10c1-5 7-5 7 0V5q0 5 5 2l3-2m-4-1 4 1-1 4';
+const chartGlyphs = [
+  { x: 346, shape: 'M0 7V2c0-12-11-10-8-4m8 4c0-12 11-10 8-4' },
+  { x: 641, shape: 'M-8 5H8M-8 1h5a4 4 0 1 1 6 0h5' },
+  { x: 951, shape: 'M-8-2l4-3 4 3 4-3 4 3M-8 3l4-3 4 3 4-3 4 3' },
+];
 
 function paintBackdrop(svg, { colors, animated, adaptive }) {
   const backdrop = galaxyBackground({
@@ -50,30 +59,29 @@ function decorateDashboard(svg, { colors, animated, adaptive }) {
     <radialGradient id="activity-wash">
       <stop stop-color="var(--activity-nebula)"/><stop offset="1" stop-color="var(--activity-nebula)" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="activity-moon" cx=".28" cy=".25" r=".76">
-      <stop stop-color="var(--activity-moon-light)"/><stop offset="1" stop-color="var(--activity-moon-dark)"/>
+    <radialGradient id="activity-antares-glow">
+      <stop stop-color="var(--activity-antares)" stop-opacity=".42"/><stop offset="1" stop-color="var(--activity-antares)" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="activity-rings">
-      <stop stop-color="var(--activity-orbit)"/><stop offset="1" stop-color="var(--activity-violet)"/>
-    </linearGradient>
   </defs>
-  <ellipse cx="596" cy="40" rx="139" ry="37" fill="url(#activity-wash)"/>
-  <g>
-    <path d="${headerOrbit}" fill="none" stroke="var(--activity-violet)" stroke-opacity=".45" stroke-dasharray="2 5"/>
-    ${trace(headerOrbit, 'var(--activity-violet)', '-4s')}
+  <ellipse cx="599" cy="38" rx="141" ry="35" fill="url(#activity-wash)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${scorpion} ${claws}" stroke="var(--activity-violet)" stroke-width="1.35" opacity=".83"/>
+    ${trace(scorpion, 'var(--activity-orbit)', '-2s')}
   </g>
   ${starPoints.map(([x,y,r]) => star(x,y,r)).join('\n  ')}
-  ${flare(519, 31, 4, '-1.8s')}${flare(665, 41, 4, '-.7s')}
-  <ellipse cx="596" cy="40" rx="39" ry="11" transform="rotate(-17 596 40)" fill="none" stroke="url(#activity-rings)" stroke-width="1.5"/>
-  <circle cx="596" cy="40" r="20" fill="url(#activity-moon)" stroke="var(--activity-orbit)" stroke-width=".75"/>
-  <path d="M579 34q15 5 33-3m-36 10q15 7 39-1m-36 9q17 6 34-2" fill="none" stroke="var(--activity-moon-light)" stroke-opacity=".4"/>
-  <g transform="rotate(-17 596 40)">
-    <path d="${moonRing}" fill="none" stroke="url(#activity-rings)" stroke-width="2"/>
-    ${trace(moonRing, 'var(--activity-moon-light)', '-1s')}
+  <g class="pulse" style="--delay:-.75s">
+    <circle cx="596" cy="40" r="10" fill="url(#activity-antares-glow)"/>
+    <circle cx="596" cy="40" r="2.8" fill="var(--activity-antares)"/>
   </g>
-  ${chartStars.map(([x,y], i) => `<g transform="translate(${x} ${y})">
-    <path d="M-9 5 2-4 13 1" fill="none" stroke="var(--activity-violet)" stroke-opacity=".55"/>
-    ${star(-9, 5, 1.6)}${flare(2, -4, 3, `-${i + 1}s`)}${star(13, 1, 1.6)}
+  ${flare(476, 22, 3, '-1.8s')}${flare(730, 50, 3, '-.7s')}
+  <g transform="translate(698 36)" fill="none" stroke="var(--activity-violet)">
+    <circle r="23" stroke-width=".8" stroke-dasharray="1.5 4.4" opacity=".57"/>
+    <circle r="18" stroke-width=".75" opacity=".73"/>
+    <path d="${scorpioGlyph}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  ${chartGlyphs.map(({ x, shape }, i) => `<g transform="translate(${x} 351)">
+    <circle r="10.5" fill="none" stroke="var(--activity-violet)" opacity=".34"/>
+    <path class="pulse" d="${shape}" fill="none" stroke="var(--activity-orbit)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="--delay:-${i + 1}s"/>
   </g>`).join('\n  ')}
 </g>
 `;

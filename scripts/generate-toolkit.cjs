@@ -60,19 +60,35 @@ function toolLabel([label, name, fill], x, y) {
 }
 
 const constellations = [
-  [[5, 30], [30, 17], [58, 27], [87, 12]],
-  [[5, 16], [28, 28], [59, 13], [87, 23]],
-  [[5, 29], [28, 12], [59, 21], [87, 15]],
-  [[5, 14], [32, 29], [59, 19], [87, 26]],
+  {
+    glyph: 'M-10-10C-9-4-3-6 0-2C3-6 9-4 10-10M6 4a6 6 0 1 1-12 0a6 6 0 1 1 12 0',
+    stars: [[4, 28], [23, 21], [38, 24], [53, 12], [64, 8]],
+  },
+  {
+    glyph: 'M-3 2a4 4 0 1 1-8 0a4 4 0 0 1 8 0c3-8 6-12 10-9 6 4-8 13-2 16 2 1 4 0 6-2',
+    stars: [[5, 30], [19, 18], [36, 25], [48, 17], [48, 8], [36, 5]],
+  },
+  {
+    glyph: 'M-10 8 9-11M0-11h9v9M-7-5 4 6',
+    stars: [[7, 19], [15, 28], [38, 29], [47, 17], [38, 8], [25, 16], [47, 17], [60, 14]],
+  },
+  {
+    glyph: 'M-11-2l4-4 4 4 4-4 4 4 4-4 4 4m-24 8 4-4 4 4 4-4 4 4 4-4 4 4',
+    stars: [[5, 10], [20, 14], [27, 9], [36, 16], [47, 19], [56, 28], [63, 24]],
+  },
 ];
 
 function constellation(index, x, accent) {
-  const points = constellations[index];
-  const outline = points.map(([px, py]) => `${px},${py}`).join(' ');
-  const stars = points.map(([px, py], i) => i === 2
-    ? `<path class="pulse" d="M${px} ${py - 4}v8M${px - 4} ${py}h8" fill="none" stroke="${accent}" stroke-width="1.3" stroke-linecap="round" style="--delay:-${index * .65}s"/>`
-    : `<circle cx="${px}" cy="${py}" r="${i === 1 ? 1.7 : 1.25}" fill="${accent}" opacity=".73"/>`).join('');
-  return `<g transform="translate(${x} 2)"><polyline points="${outline}" fill="none" stroke="${accent}" opacity=".21"/>${stars}<circle cx="20" cy="7" r=".8" fill="${accent}" opacity=".48"/><circle cx="74" cy="34" r=".9" fill="${accent}" opacity=".55"/></g>`;
+  const { glyph, stars } = constellations[index];
+  const outline = stars.map(([px, py]) => `${px},${py}`).join(' ');
+  const nodes = stars.map(([px, py], i) =>
+    `<circle cx="${px}" cy="${py}" r="${i === 1 ? 2 : 1.45}" fill="${accent}" opacity=".8"/>`).join('');
+  return `<g transform="translate(${x} 8)" aria-hidden="true">
+    <polyline points="${outline}" fill="none" stroke="${accent}" opacity=".43"/>
+    <polyline class="trace" points="${outline}" pathLength="1" fill="none" stroke="${accent}" stroke-width="1.4" stroke-linecap="round" style="--delay:-${index * 1.6}s"/>
+    ${nodes}
+    <path transform="translate(84 18)" d="${glyph}" fill="none" stroke="${accent}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>`;
 }
 
 function card({ title, tools }, index, x, y, width, height) {
@@ -125,5 +141,5 @@ function render(width, columns) {
 }
 
 const dir = path.join(__dirname, '..', 'assets');
-fs.writeFileSync(path.join(dir, 'tamir-toolkit-icons.svg'), render(900, 2));
-fs.writeFileSync(path.join(dir, 'tamir-toolkit-icons-mobile.svg'), render(520, 1));
+fs.writeFileSync(path.join(dir, 'tamir-zodiac-toolkit.svg'), render(900, 2));
+fs.writeFileSync(path.join(dir, 'tamir-zodiac-toolkit-mobile.svg'), render(520, 1));

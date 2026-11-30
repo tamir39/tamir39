@@ -222,7 +222,6 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
   <g transform="translate(0 0)" style="--beat-delay:0s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--accent)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--accent)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Visual hierarchy</text>
 
@@ -237,12 +236,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
       <path d="M131 107h64m-64 9h46" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
       <rect class="focus-beat" x="44" y="86" width="76" height="44" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
 
+    <g transform="translate(267 100)" aria-hidden="true">
+      <circle r="19" fill="var(--paper)" fill-opacity=".45" stroke="var(--accent)" stroke-opacity=".42"/>
+      <circle class="trace" r="19" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" style="--delay:0s"/>
+      <path d="M-9-10Q0-6 9-10M-9 10Q0 6 9 10M-5-8v16M5-8v16" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
     <path class="focus-beat" d="M34 153h233" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
   </g>
   <g transform="translate(300 0)" style="--beat-delay:-6s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--orbit-violet)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Clear actions</text>
 
@@ -260,12 +263,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
         <rect x="110" y="81" width="44" height="38" rx="9"/>
       </g>
 
+    <g transform="translate(267 100)" aria-hidden="true">
+      <circle r="19" fill="var(--paper)" fill-opacity=".45" stroke="var(--orbit-violet)" stroke-opacity=".42"/>
+      <circle class="trace" r="19" pathLength="1" fill="none" stroke="var(--orbit-violet)" stroke-width="1.8" stroke-linecap="round" style="--delay:-6s"/>
+      <path d="M0 11Q0-11-7-11Q-13-11-9-4M0 11Q0-11 7-11Q13-11 9-4" fill="none" stroke="var(--orbit-violet)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
     <path class="focus-beat" d="M34 153h233" stroke="var(--orbit-violet)" stroke-width="2" stroke-linecap="round"/>
   </g>
   <g transform="translate(600 0)" style="--beat-delay:-3s">
     <ellipse cx="151" cy="100" rx="113" ry="37" transform="rotate(-13 151 100)" fill="none" stroke="var(--green)" stroke-opacity=".25"/>
     <ellipse cx="151" cy="100" rx="124" ry="47" transform="rotate(-13 151 100)" fill="none" stroke="var(--line)" stroke-opacity=".7"/>
-    <path d="M257 88h8m-4-4v8" fill="none" stroke="var(--green)" stroke-opacity=".66" stroke-width="1" stroke-linecap="round"/>
     <circle cx="37" cy="33" r="3" fill="var(--green)"/>
     <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Working logic</text>
 
@@ -283,6 +290,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
         <rect x="176" y="57" width="39" height="36" rx="9"/>
       </g>
 
+    <g transform="translate(267 100)" aria-hidden="true">
+      <circle r="19" fill="var(--paper)" fill-opacity=".45" stroke="var(--green)" stroke-opacity=".42"/>
+      <circle class="trace" r="19" pathLength="1" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" style="--delay:-3s"/>
+      <path d="M-8-10C-2-5-2 5-8 10M8-10C2-5 2 5 8 10M-10 0h20" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
     <path class="focus-beat" d="M34 153h233" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
   </g>
 </svg>
