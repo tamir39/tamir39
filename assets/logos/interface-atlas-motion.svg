@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-label="Interface Atlas">
+  <style>:root{--paper:#ffffff;--ink:#1f2328;--muted:#59636e;--accent:#0969da;--line:#d1d9e0;--surface:#f6f8fa;--green:#1a7f37;--accentSurface:#ddf4ff;--level-0:#ebedf0;--level-1:#9be9a8;--level-2:#40c463;--level-3:#30a14e;--level-4:#216e39}@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--line:#3d444d;--surface:#151b23;--green:#3fb950;--accentSurface:#121d2f;--level-0:#161b22;--level-1:#0e4429;--level-2:#006d32;--level-3:#26a641;--level-4:#39d353}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.trace{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .bar,.draw{animation:highlight 5s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  .pulse{animation:highlight 3.2s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  .trace{opacity:1;stroke-dasharray:.12 .88;animation:trace 7s linear infinite;animation-delay:var(--delay,0ms)}
+  .orbit{transform-origin:var(--center);animation:orbit 12s linear infinite}
+  .float{transform-box:fill-box;transform-origin:center;animation:float 6s ease-in-out infinite}
+  .cell{animation:highlight 5.6s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  @keyframes highlight{0%,100%{opacity:1}50%{opacity:.65}}
+  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+}
+</style>
+  <defs>
+    <linearGradient id="tile" x2="0" y2="100%">
+      <stop stop-color="var(--paper)"/>
+      <stop offset="1" stop-color="var(--surface)"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 2h40a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H20A18 18 0 0 1 2 60V20A18 18 0 0 1 20 2Z" fill="url(#tile)" stroke="var(--line)" stroke-width="1.25"/>
+  <path class="trace" d="M20 2h40a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18H20A18 18 0 0 1 2 60V20A18 18 0 0 1 20 2Z" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" style="--delay:-1.2s"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description" x="11" y="11" width="58" height="58">
+  <title id="title">Interface Atlas mark</title>
+  <desc id="description">An original A built from three folded atlas planes, with a split apex and open center.</desc>
+  <style>g{fill:#493b61}@media(prefers-color-scheme:dark){g{fill:#c7abe8}}</style>
+  <g fill="#493b61">
+    <path d="M7 52 28 10v21L18 52Z"/>
+    <path d="M32 10 57 52H44L32 31Z"/>
+    <path d="M23 38H38l6 10H18Z"/>
+  </g>
+</svg>
+</svg>

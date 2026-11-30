@@ -1,48 +1,74 @@
-# Tamir
+<p>
+  <img src="./assets/tamir-motion-header.svg" width="100%" alt="Tamir · Phí Vương Tường Tâm. Frontend developer and UI/UX designer." />
+</p>
 
-**Frontend developer & UI/UX designer** · Phí Vương Tường Tâm
+**[Portfolio ↗](https://www.tamir39.com/)** · [LinkedIn](https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/) · [Email](mailto:tamphi5002@gmail.com)
 
-I co-founded **100b.studio** and study computer science at **Ton Duc Thang University**. I build web products and document the interface decisions behind them.
+## About me
 
-**[Portfolio](https://www.tamir39.com/)** · [LinkedIn](https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/) · [Email](mailto:tamphi5002@gmail.com)
+I’m **Tamir (Phí Vương Tường Tâm)**, a frontend developer and UI/UX designer in Ho Chi Minh City, Vietnam. I study computer science at **Ton Duc Thang University** and co-founded **100b.studio**.
+
+I care about the details people feel while using a product: where their eye goes first, whether the next action is clear, and what happens when something fails. I work through those questions in the UI and the application logic behind it. **Zuno** is where I’ve been putting that work into practice across the full stack.
 
 ## Selected projects
 
 <table>
   <tbody>
     <tr>
-      <td align="center" width="76"><img src="./assets/logos/interface-atlas.svg" width="36" alt="Interface Atlas logo" /></td>
-      <td>
-        <strong><a href="https://github.com/tamir39/interface-atlas">Interface Atlas</a></strong><br />
-        A public UI/UX library. I turn visual references into design briefs backed by themes, component patterns, and browser examples.<br />
-        <sub><a href="https://tamir39.github.io/interface-atlas/">Live catalog ↗</a></sub>
+      <td width="88" align="center"><img src="./assets/logos/interface-atlas-motion.svg" width="62" alt="Interface Atlas logo" /></td>
+      <td><strong><a href="https://github.com/tamir39/interface-atlas">Interface Atlas</a></strong> · Frontend design library<br />
+        I turn references into reusable themes, component patterns and project design briefs, with live previews to check the result.<br />
+        <sub><a href="https://tamir39.github.io/interface-atlas/">Live catalog ↗</a> · <a href="https://tamir39.github.io/interface-atlas/examples/agent-control-ui-trial/preview/">Harbor Desk demo ↗</a></sub>
       </td>
     </tr>
     <tr>
-      <td align="center" width="76"><img src="./assets/logos/100b-studio.webp" width="36" alt="100b.studio logo" /></td>
-      <td>
-        <strong><a href="https://100b.studio/">100b.studio</a></strong><br />
-        Co-founded the studio and built its site’s interactive canvas wireframe, animated diagrams, and scroll-linked process timeline.<br />
+      <td width="88" align="center"><img src="./assets/logos/100b-studio-motion.svg" width="62" alt="100b.studio logo" /></td>
+      <td><strong><a href="https://100b.studio/">100b.studio</a></strong> · Co-founder and frontend developer<br />
+        I built the interactive canvas wireframe, capability diagrams that animate in view, and a process timeline that follows the reader’s scroll.<br />
         <sub><a href="https://www.tamir39.com/missions/100b-studio">Case study ↗</a></sub>
       </td>
     </tr>
     <tr>
-      <td align="center" width="76"><img src="./assets/logos/zuno.svg" width="36" alt="Zuno logo" /></td>
-      <td>
-        <strong><a href="https://www.zuno.page/">Zuno</a></strong><br />
-        A full-stack PWA for private groups. I built invites that resume after sign-in, shared timelines, and voting.<br />
+      <td width="88" align="center"><img src="./assets/logos/zuno-motion.svg" width="62" alt="Zuno logo" /></td>
+      <td><strong><a href="https://www.zuno.page/">Zuno</a></strong> · Personal full-stack PWA<br />
+        Private Zones with invites that resume after sign-in, shared timelines, local drafts, and voting. Visitors choose when an app update reloads their session.<br />
         <sub><a href="https://www.tamir39.com/missions/zuno">Case study ↗</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="88" align="center"><img src="./assets/logos/enstudy-hub-motion.svg" width="62" alt="EnStudy-Hub logo" /></td>
+      <td><strong><a href="https://en-study-hub.vercel.app/">EnStudy-Hub</a></strong> · Frontend development and UI/UX<br />
+        A vocabulary app with personal collections, CSV import preview and validation, spaced review sessions, and progress charts.<br />
+        <sub><a href="https://www.tamir39.com/missions/enstudy-hub">Case study ↗</a></sub>
       </td>
     </tr>
   </tbody>
 </table>
 
+## How I work
+
+<img src="./assets/tamir-motion-process.svg" width="100%" alt="" />
+
+- **Design** · Set the visual hierarchy and map the path from the first click to the outcome.
+- **Build** · Connect components to real application states, including loading, empty results, and errors.
+- **Refine** · Test the flow in the browser, then tune spacing, feedback, and motion until each action is clear.
+
 ## Experience & recognition
 
-- **Twohearts Technology** · Previously built dashboard and storefront interfaces. Our team won the **F&B track** at Agentic AI Build Week 2026. [Organizer announcement](https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ)
-- **[Panic Hub](https://www.tamir39.com/missions/panic-hub)** · Built the Godot interface for a team-built city simulator, including live metrics and policy controls.
+**Twohearts Technology** · Previously worked on dashboard and storefront UI, user flows, and frontend integration.
 
-**Core tools** · React, TypeScript, Next.js, Tailwind CSS, Motion, and Figma. For Zuno, I also use PostgreSQL and Drizzle.
+**F&B Track winner** · Our Twohearts team won the F&B track at **Agentic AI Build Week 2026**, organized by GenAI Fund and sponsored by KFC Vietnam. [Organizer announcement ↗](https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ)
+
+**[Panic Hub](https://www.tamir39.com/missions/panic-hub)** · Built the Godot interface for a hackathon team’s city simulator, including live economic metrics and policy controls. [Trailer ↗](https://www.youtube.com/watch?v=Vw9_MV7uf-c)
+
+## Toolkit
+
+| Area | Tools |
+| --- | --- |
+| Frontend | TypeScript · React · Next.js · Vite · Tailwind CSS |
+| Design & motion | Figma · Motion · shadcn/ui · Radix UI |
+| State & data | Zustand · TanStack Query |
+| Full stack with Zuno | PostgreSQL · Drizzle ORM |
 
 ## GitHub activity
 
