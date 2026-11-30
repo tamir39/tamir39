@@ -3,60 +3,71 @@ const path = require('node:path');
 const { themes, motion, adaptiveSvg } = require('./profile-theme.cjs');
 
 const c = themes.light;
-const width = 900;
-const height = 286;
-const branch = 'M512 211H553Q571 211 571 193V144Q571 126 589 126H622';
-const review = 'M741 122H772Q791 122 791 141V196Q791 214 809 214H855';
+const width = 940;
+const height = 340;
 
-const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
-<title id="title">Tamir — Frontend developer and UI/UX designer</title>
+const shell = 'M573 131 707 88 870 146 733 191Z';
+const flow = 'M557 173H581L627 191V214L733 253 867 210H896';
+const delivery = 'M544 225H579L621 208 733 214 854 171H896';
+const outlined = (d, color, weight = 1.5) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const signal = (d, color, delay = '0s') =>
+  `<path class="trace" d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" style="--delay:${delay}"/>`;
+const node = (x, y, color) => `<circle cx="${x}" cy="${y}" r="4" fill="${c.paper}" stroke="${color}" stroke-width="1.5"/>`;
+
+const hero = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-labelledby="title description" role="img">
+<title id="title">Tamir — Design the flow. Build the system.</title>
+<desc id="description">Phí Vương Tường Tâm, frontend developer and UI/UX designer. A three-layer diagram represents the interface, its interactions, and application logic.</desc>
 <style>${motion}</style>
 <defs>
-  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="${c.line}"/></pattern>
-  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+  <radialGradient id="light" cx="76%" cy="33%" r="80%">
     <stop stop-color="${c.accentSurface}"/>
     <stop offset="1" stop-color="${c.paper}"/>
-  </linearGradient>
-  <clipPath id="board"><rect x="495" y="20" width="385" height="246" rx="17"/></clipPath>
+  </radialGradient>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="1" fill="${c.line}"/>
+  </pattern>
+  <clipPath id="art"><rect x="513" y="21" width="405" height="298" rx="12"/></clipPath>
 </defs>
-<rect x=".5" y=".5" width="899" height="285" rx="21" fill="${c.paper}" stroke="${c.line}"/>
-<g clip-path="url(#board)">
-  <rect x="495" y="20" width="385" height="246" fill="url(#wash)"/>
-  <rect x="495" y="20" width="385" height="246" fill="url(#grid)" opacity=".8"/>
-  <path d="${branch} ${review}" fill="none" stroke="${c.line}" stroke-width="3"/>
-  <path class="trace" d="${branch}" pathLength="1" fill="none" stroke="${c.accent}" stroke-width="3" stroke-linecap="round"/>
-  <path class="trace" style="--delay:-3.8s" d="${review}" pathLength="1" fill="none" stroke="${c.green}" stroke-width="3" stroke-linecap="round"/>
-
-  <rect x="617" y="77" width="148" height="117" rx="10" fill="${c.accentSurface}" stroke="${c.line}"/>
-  <rect x="608" y="68" width="148" height="117" rx="10" fill="${c.surface}" stroke="${c.line}"/>
-  <rect x="599" y="59" width="148" height="117" rx="10" fill="${c.paper}" stroke="${c.accent}" stroke-width="1.5"/>
-  <path d="M599 84H747" stroke="${c.line}"/>
-  <circle cx="612" cy="72" r="2" fill="${c.muted}"/>
-  <circle cx="621" cy="72" r="2" fill="${c.muted}"/>
-  <circle cx="630" cy="72" r="2" fill="${c.muted}"/>
-  <rect x="611" y="96" width="34" height="67" rx="4" fill="${c.surface}" stroke="${c.line}"/>
-  <path d="M620 108h15m-15 10h11m-11 10h15" stroke="${c.muted}" stroke-width="2" stroke-linecap="round"/>
-  <rect x="655" y="96" width="79" height="29" rx="4" fill="${c.accentSurface}"/>
-  <path d="M679 104l-6 6 6 6m30-12 6 6-6 6m-12-14-6 17" fill="none" stroke="${c.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="655" y="133" width="36" height="30" rx="4" fill="${c.surface}" stroke="${c.line}"/>
-  <rect x="698" y="133" width="36" height="30" rx="4" fill="${c.surface}" stroke="${c.line}"/>
-  <path d="M663 143h12m-12 6h19m24-6h12m-12 6h19" stroke="${c.muted}" opacity=".55" stroke-width="2" stroke-linecap="round"/>
-
-  <circle cx="541" cy="211" r="14" fill="${c.paper}" stroke="${c.accent}"/>
-  <path d="M535 207h12m-12 4h8m-8 4h12" stroke="${c.accent}" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="827" cy="214" r="14" fill="${c.paper}" stroke="${c.green}"/>
-  <path d="m822 214 3 3 7-7" stroke="${c.green}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g class="pulse"><circle cx="814" cy="60" r="12" fill="${c.paper}" stroke="${c.line}"/><path d="M814 55v10m-5-5h10" stroke="${c.accent}" stroke-width="1.5" stroke-linecap="round"/></g>
-  <path d="M510 44v-9h9m337 0h9v9m-9 207h9v-9m-355 0v9h9" fill="none" stroke="${c.accent}" stroke-width="1" opacity=".6"/>
+<rect x=".5" y=".5" width="939" height="339" rx="18" fill="${c.paper}" stroke="${c.line}"/>
+<g clip-path="url(#art)">
+  <rect x="513" y="21" width="405" height="298" fill="url(#light)"/>
+  <rect x="513" y="21" width="405" height="298" fill="url(#dots)" opacity=".72"/>
+  ${outlined('M532 56V42H546M885 42H899V56M532 282v14h14m339 0h14v-14', c.line)}
+  ${outlined('M733 81V272M544 252H892M547 102H895', c.line, 1)}
+  ${outlined('M576 144V217M707 100V173M869 154V227M733 191V264', c.line, 1)}
+  <g transform="translate(0 82)">
+    <path d="${shell}" fill="${c.surface}" stroke="${c.line}" stroke-width="1.5"/>
+    ${outlined('M602 132 733 179 837 146M647 122 733 151 795 131', c.muted, 1.1)}
+    ${node(647,122,c.green)}${node(733,151,c.green)}${node(795,131,c.green)}
+  </g>
+  <g transform="translate(0 41)">
+    <path d="${shell}" fill="${c.accentSurface}" stroke="${c.line}" stroke-width="1.5"/>
+    ${outlined('M604 130 659 113 701 129 748 113 834 145M680 155 728 140 780 159', c.accent, 1.3)}
+    ${node(659,113,c.accent)}${node(701,129,c.accent)}${node(748,113,c.accent)}${node(780,159,c.accent)}
+  </g>
+  <path d="${shell}" fill="${c.paper}" stroke="${c.accent}" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="m590 126 118-38 161 58-24 8-145-53-90 29Z" fill="${c.accentSurface}"/>
+  ${outlined('M591 137 726 94M632 146l32-10 48 17m-71-2 32-10 20 7m-43 8 29-9', c.muted, 1.3)}
+  <path d="m696 128 50-16 75 27-50 16Z" fill="${c.surface}" stroke="${c.line}"/>
+  ${outlined('m736 128-8 3 11 4m39-15 10 4-9 3m-19-5-6 11', c.accent, 1.5)}
+  <path d="m710 157 35-11 34 12-35 11Z" fill="${c.accentSurface}"/>
+  ${outlined('M720 157l23 8m-14-11 16 6', c.accent, 1.3)}
+  ${outlined(flow,c.accent,1.15)}
+  ${outlined(delivery,c.green,1.15)}
+  ${signal(flow,c.accent)}
+  ${signal(delivery,c.green,'-3.5s')}
+  ${node(557,173,c.accent)}${node(896,210,c.accent)}${node(544,225,c.green)}${node(896,171,c.green)}
+  <g class="pulse"><circle cx="868" cy="70" r="8" fill="${c.paper}" stroke="${c.line}"/>
+  ${outlined('M865 70h6m-3-3v6',c.accent)}</g>
 </g>
-
-<rect x="42" y="42" width="23" height="3" rx="1.5" fill="${c.accent}"/>
-<text x="75" y="48" class="mono" font-size="14" font-weight="600" letter-spacing="2" fill="${c.accent}">TAMIR39 / GITHUB</text>
-<text x="37" y="128" font-size="82" font-weight="750" letter-spacing="-5" fill="${c.ink}">Tamir<tspan fill="${c.accent}">.</tspan></text>
-<text x="42" y="161" font-size="21" fill="${c.muted}">Phí Vương Tường Tâm</text>
-<path d="M42 184H449" stroke="${c.line}"/>
-<text x="42" y="218" font-size="27" font-weight="650" fill="${c.ink}">Frontend developer</text>
-<text x="42" y="249" font-size="27" font-weight="650" fill="${c.accent}">UI/UX designer</text>
+<path d="M514 33V307" stroke="${c.line}"/>
+<text class="mono" x="41" y="58" font-size="17" font-weight="650" letter-spacing="3" fill="${c.accent}">TAMIR</text>
+<text x="37" y="136" font-size="56" font-weight="750" letter-spacing="-2.7" fill="${c.ink}">Design the flow.</text>
+<text x="37" y="200" font-size="56" font-weight="750" letter-spacing="-2.7" fill="${c.accent}">Build the system.</text>
+<path d="M41 227H465" stroke="${c.line}"/>
+<text x="41" y="265" font-size="23" font-weight="650" fill="${c.ink}">Frontend developer &amp; UI/UX designer</text>
+<text x="41" y="294" font-size="19" fill="${c.muted}">Phí Vương Tường Tâm</text>
 </svg>`;
 
-fs.writeFileSync(path.join(__dirname, '../assets/tamir-profile-banner.svg'), adaptiveSvg(hero) + '\n');
+fs.writeFileSync(path.join(__dirname, '../assets/tamir-workbench-banner.svg'), adaptiveSvg(hero) + '\n');
