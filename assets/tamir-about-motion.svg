@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img" aria-labelledby="title description">
+  <title id="title">What I pay attention to</title>
+  <desc id="description">Three diagrams show visual hierarchy, clear actions, and the working logic behind an interface.</desc>
+  <style>:root{--paper:#ffffff;--ink:#1f2328;--muted:#59636e;--accent:#0969da;--line:#d1d9e0;--surface:#f6f8fa;--green:#1a7f37;--accentSurface:#ddf4ff;--level-0:#ebedf0;--level-1:#9be9a8;--level-2:#40c463;--level-3:#30a14e;--level-4:#216e39}@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--line:#3d444d;--surface:#151b23;--green:#3fb950;--accentSurface:#121d2f;--level-0:#161b22;--level-1:#0e4429;--level-2:#006d32;--level-3:#26a641;--level-4:#39d353}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.trace{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .bar,.draw{animation:highlight 5s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  .pulse{animation:highlight 3.2s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  .trace{opacity:1;stroke-dasharray:.12 .88;animation:trace 7s linear infinite;animation-delay:var(--delay,0ms)}
+  .orbit{transform-origin:var(--center);animation:orbit 12s linear infinite}
+  .float{transform-box:fill-box;transform-origin:center;animation:float 6s ease-in-out infinite}
+  .cell{animation:highlight 5.6s ease-in-out infinite;animation-delay:var(--delay,0ms)}
+  @keyframes highlight{0%,100%{opacity:1}50%{opacity:.65}}
+  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+}
+
+.focus-beat{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .focus-beat{animation:focus-in-turn 9s ease-in-out infinite;animation-delay:var(--beat-delay,0s)}
+  @keyframes focus-in-turn{0%,33%,100%{opacity:0}11%,22%{opacity:1}}
+}
+</style>
+  <defs>
+    <linearGradient id="surface" x2="0%" y2="100%">
+      <stop stop-color="var(--surface)"/>
+      <stop offset="1" stop-color="var(--paper)"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="167" rx="15" fill="url(#surface)" stroke="var(--line)"/>
+  <path d="M300 22v124m300-124v124" stroke="var(--line)"/>
+
+  <g transform="translate(0 0)" style="--beat-delay:0s">
+    <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
+    <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Visual hierarchy</text>
+
+      <rect x="38" y="61" width="202" height="76" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+      <path d="M38 79h202" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="50" cy="70" r="2" fill="var(--muted)"/>
+      <circle cx="58" cy="70" r="2" fill="var(--line)"/>
+      <circle cx="66" cy="70" r="2" fill="var(--line)"/>
+      <rect x="48" y="90" width="68" height="36" rx="4" fill="var(--accentSurface)" stroke="var(--line)"/>
+      <path d="m58 115 11-13 14 11 8-7 15 11" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M131 96h75" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M131 107h64m-64 9h46" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect class="focus-beat" x="44" y="86" width="76" height="44" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+
+    <path class="focus-beat" d="M34 153h233" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(300 0)" style="--beat-delay:-6s">
+    <circle cx="37" cy="33" r="3" fill="var(--accent)"/>
+    <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Clear actions</text>
+
+      <path d="M54 100h147" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="42" y="87" width="26" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <path d="M50 96h10m-10 5h8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="115" y="86" width="34" height="28" rx="6" fill="var(--accentSurface)" stroke="var(--accent)"/>
+      <path d="M124 100h16m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="197" y="87" width="26" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <path d="m204 100 4 4 7-8" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="89" cy="100" r="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <circle cx="174" cy="100" r="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <g class="focus-beat" fill="none" stroke="var(--accent)" stroke-width="2">
+        <path d="M69 100h45m36 0h46"/>
+        <rect x="110" y="81" width="44" height="38" rx="9"/>
+      </g>
+
+    <path class="focus-beat" d="M34 153h233" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(600 0)" style="--beat-delay:-3s">
+    <circle cx="37" cy="33" r="3" fill="var(--green)"/>
+    <text x="49" y="41" font-size="27" font-weight="650" fill="var(--ink)">Working logic</text>
+
+      <path d="M68 100h37q10 0 10-10V82m0 18v18q0 8 9 8h53" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M115 90q0-15 12-15h52" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="41" y="87" width="27" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <path d="m50 95-4 5 4 5m9-10 4 5-4 5" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="115" cy="100" r="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="181" y="62" width="29" height="26" rx="6" fill="var(--paper)" stroke="var(--green)"/>
+      <path d="m188 75 4 4 9-9" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="181" y="113" width="29" height="26" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <path d="m188 126 4-4 5 5 5-5" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="focus-beat" fill="none" stroke="var(--green)" stroke-width="2">
+        <path d="M69 100h36q10 0 10-10 0-15 12-15h53"/>
+        <rect x="176" y="57" width="39" height="36" rx="9"/>
+      </g>
+
+    <path class="focus-beat" d="M34 153h233" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
