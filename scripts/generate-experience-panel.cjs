@@ -7,25 +7,18 @@ const c = themes.light;
 const violet = 'var(--orbit-violet)';
 const milestones = [
   {
-    x: 150,
+    x: 225,
     name: 'Twohearts Technology',
     detail: 'Dashboard & storefront UI',
     color: c.accent,
     icon: '<rect x="-17" y="-13" width="34" height="26" rx="4"/><path d="M-17-6h34M-7-6v19m5-13h13m-13 6h9"/>',
   },
   {
-    x: 450,
+    x: 675,
     name: 'F&B Track winner',
     detail: 'Agentic AI Build Week 2026',
     color: c.green,
     icon: '<path d="M-10-13h20v8c0 6-4 10-10 10S-10 1-10-5v-8Zm0 3h-6v3a7 7 0 0 0 7 7m19-10h6v3a7 7 0 0 1-7 7M0 5v8m-8 0H8"/>',
-  },
-  {
-    x: 750,
-    name: 'Panic Hub',
-    detail: 'Godot simulator interface',
-    color: c.accent,
-    icon: '<rect x="-17" y="-13" width="34" height="26" rx="4"/><path d="M-17-6h34M-10 8v-4m7 4V0m7 8V3m7 5V-2"/>',
   },
 ];
 
@@ -42,7 +35,7 @@ const markers = milestones.map(({ x, name, detail, color, icon }, index) => `
   </g>`).join('\n');
 
 const art = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="experience-title">
-  <title id="experience-title">Twohearts Technology, F&amp;B Track winner, and Panic Hub</title>
+  <title id="experience-title">Twohearts Technology and F&amp;B Track winner</title>
   <style>
     :root{--orbit-violet:#8250df}
     @media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
@@ -59,10 +52,10 @@ const art = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" vi
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="${c.paper}"/>
   ${galaxyBackground({ width: 900, height: 190, seed: 27, strength: .8 })}
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="none" stroke="${c.line}"/>
-  <path d="M61 72 106 54 150 66 268 88 331 49 450 66 553 88 623 46 750 66 815 84 848 62" fill="none" stroke="${violet}" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M300 120v42m300-42v42" fill="none" stroke="${c.line}" stroke-width="1.2"/>
-  <g fill="${c.paper}" stroke="${violet}" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="72" r="3"/><circle cx="268" cy="88" r="3"/><circle cx="331" cy="49" r="3"/><circle cx="553" cy="88" r="3"/><circle cx="623" cy="46" r="3"/><circle cx="815" cy="84" r="3"/><circle cx="848" cy="62" r="3"/></g>
+  <path d="M61 75 126 48 225 66 351 86 430 45 554 84 675 66 779 87 839 60" fill="none" stroke="${violet}" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M450 120v42" fill="none" stroke="${c.line}" stroke-width="1.2"/>
+  <g fill="${c.paper}" stroke="${violet}" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="75" r="3"/><circle cx="126" cy="48" r="3"/><circle cx="351" cy="86" r="3"/><circle cx="430" cy="45" r="3"/><circle cx="554" cy="84" r="3"/><circle cx="779" cy="87" r="3"/><circle cx="839" cy="60" r="3"/></g>
   ${markers}
 </svg>\n`;
 
-fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-experience-motion.svg'), adaptiveSvg(art).replace(/[ \t]+$/gm, ''));
+fs.writeFileSync(path.join(__dirname, '..', 'assets', 'tamir-experience-highlights.svg'), adaptiveSvg(art).replace(/[ \t]+$/gm, ''));

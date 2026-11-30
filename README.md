@@ -23,7 +23,7 @@ I pay attention to where someone looks first, whether the next action is clear, 
 <table>
   <tbody>
     <tr>
-      <td width="50" align="center" valign="top">
+      <td width="80" align="center" valign="top">
         <a href="https://github.com/tamir39/interface-atlas"><img src="./assets/logos/interface-atlas-motion.svg" width="50" alt="Interface Atlas logo" /></a>
       </td>
       <td valign="top">
@@ -33,7 +33,7 @@ I pay attention to where someone looks first, whether the next action is clear, 
       </td>
     </tr>
     <tr>
-      <td width="50" align="center" valign="top">
+      <td width="80" align="center" valign="top">
         <a href="https://100b.studio/"><img src="./assets/logos/100b-studio-motion.svg" width="50" alt="100b.studio logo" /></a>
       </td>
       <td valign="top">
@@ -43,7 +43,7 @@ I pay attention to where someone looks first, whether the next action is clear, 
       </td>
     </tr>
     <tr>
-      <td width="50" align="center" valign="top">
+      <td width="80" align="center" valign="top">
         <a href="https://www.zuno.page/"><img src="./assets/logos/zuno-motion.svg" width="50" alt="Zuno logo" /></a>
       </td>
       <td valign="top">
@@ -53,7 +53,7 @@ I pay attention to where someone looks first, whether the next action is clear, 
       </td>
     </tr>
     <tr>
-      <td width="50" align="center" valign="top">
+      <td width="80" align="center" valign="top">
         <a href="https://en-study-hub.vercel.app/"><img src="./assets/logos/enstudy-hub-motion.svg" width="50" alt="EnStudy-Hub logo" /></a>
       </td>
       <td valign="top">
@@ -75,7 +75,7 @@ I pay attention to where someone looks first, whether the next action is clear, 
 
 ## Experience & recognition
 
-<img src="./assets/tamir-experience-motion.svg" width="100%" alt="Three highlights: Twohearts frontend work, the team’s F&amp;B track win, and the Panic Hub Godot interface." />
+<img src="./assets/tamir-experience-highlights.svg" width="100%" alt="Twohearts frontend work and the team’s F&amp;B track win at Agentic AI Build Week 2026." />
 
 **Twohearts Technology** · Previously worked on dashboard and storefront UI, user flows, and frontend integration.
 
@@ -83,8 +83,6 @@ I pay attention to where someone looks first, whether the next action is clear, 
 > **F&B Track winner · Agentic AI Build Week 2026**
 >
 > Our Twohearts team won the F&B track at the event organized by GenAI Fund and sponsored by KFC Vietnam. [Organizer announcement ↗](https://www.linkedin.com/posts/genai-fund_aabw2026-aabwxgaf-activity-7482359686189445120-FEhQ)
-
-**[Panic Hub](https://www.tamir39.com/missions/panic-hub)** · Built the Godot interface for a hackathon team’s city simulator, including live economic metrics and policy controls. [Trailer ↗](https://www.youtube.com/watch?v=Vw9_MV7uf-c)
 
 ## Toolkit
 

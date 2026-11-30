@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="experience-title">
-  <title id="experience-title">Twohearts Technology, F&amp;B Track winner, and Panic Hub</title>
+  <title id="experience-title">Twohearts Technology and F&amp;B Track winner</title>
   <style>:root{--paper:#ffffff;--ink:#1f2328;--muted:#59636e;--accent:#0969da;--line:#d1d9e0;--surface:#f6f8fa;--green:#1a7f37;--accentSurface:#ddf4ff;--level-0:#ebedf0;--level-1:#9be9a8;--level-2:#40c463;--level-3:#30a14e;--level-4:#216e39}@media(prefers-color-scheme:dark){:root{--paper:#0d1117;--ink:#f0f6fc;--muted:#9198a1;--accent:#4493f8;--line:#3d444d;--surface:#151b23;--green:#3fb950;--accentSurface:#121d2f;--level-0:#161b22;--level-1:#0e4429;--level-2:#006d32;--level-3:#26a641;--level-4:#39d353}}
     :root{--orbit-violet:#8250df}
     @media(prefers-color-scheme:dark){:root{--orbit-violet:#a371f7}}
@@ -226,11 +226,11 @@
   </g>
 </g>
   <rect x=".5" y=".5" width="899" height="189" rx="15" fill="none" stroke="var(--line)"/>
-  <path d="M61 72 106 54 150 66 268 88 331 49 450 66 553 88 623 46 750 66 815 84 848 62" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M300 120v42m300-42v42" fill="none" stroke="var(--line)" stroke-width="1.2"/>
-  <g fill="var(--paper)" stroke="var(--orbit-violet)" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="72" r="3"/><circle cx="268" cy="88" r="3"/><circle cx="331" cy="49" r="3"/><circle cx="553" cy="88" r="3"/><circle cx="623" cy="46" r="3"/><circle cx="815" cy="84" r="3"/><circle cx="848" cy="62" r="3"/></g>
+  <path d="M61 75 126 48 225 66 351 86 430 45 554 84 675 66 779 87 839 60" fill="none" stroke="var(--orbit-violet)" stroke-opacity=".46" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M450 120v42" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+  <g fill="var(--paper)" stroke="var(--orbit-violet)" stroke-width="1.2" stroke-opacity=".58"><circle cx="61" cy="75" r="3"/><circle cx="126" cy="48" r="3"/><circle cx="351" cy="86" r="3"/><circle cx="430" cy="45" r="3"/><circle cx="554" cy="84" r="3"/><circle cx="779" cy="87" r="3"/><circle cx="839" cy="60" r="3"/></g>
 
-  <g transform="translate(150 66)">
+  <g transform="translate(225 66)">
     <circle cx="0" cy="0" r="47" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-dasharray="3 4"/>
     <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
     <circle class="echo" r="39" fill="none" stroke="var(--accent)" stroke-width="1.8" style="--offset:-0s"/>
@@ -240,7 +240,7 @@
     <text y="99" text-anchor="middle" font-size="19" fill="var(--muted)">Dashboard &amp; storefront UI</text>
   </g>
 
-  <g transform="translate(450 66)">
+  <g transform="translate(675 66)">
     <circle cx="0" cy="0" r="47" fill="none" stroke="var(--green)" stroke-opacity=".24" stroke-dasharray="3 4"/>
     <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
     <circle class="echo" r="39" fill="none" stroke="var(--green)" stroke-width="1.8" style="--offset:-2.4s"/>
@@ -248,15 +248,5 @@
     <g stroke="var(--green)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-10-13h20v8c0 6-4 10-10 10S-10 1-10-5v-8Zm0 3h-6v3a7 7 0 0 0 7 7m19-10h6v3a7 7 0 0 1-7 7M0 5v8m-8 0H8"/></g>
     <text y="72" text-anchor="middle" font-size="25" font-weight="650" fill="var(--ink)">F&amp;B Track winner</text>
     <text y="99" text-anchor="middle" font-size="19" fill="var(--muted)">Agentic AI Build Week 2026</text>
-  </g>
-
-  <g transform="translate(750 66)">
-    <circle cx="0" cy="0" r="47" fill="none" stroke="var(--accent)" stroke-opacity=".24" stroke-dasharray="3 4"/>
-    <circle cx="0" cy="0" r="39" fill="url(#experience-node)" stroke="var(--line)"/>
-    <circle class="echo" r="39" fill="none" stroke="var(--accent)" stroke-width="1.8" style="--offset:-4.8s"/>
-    <circle cx="0" cy="0" r="29" fill="var(--paper)" stroke="var(--accent)" stroke-opacity=".48"/>
-    <g stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="-17" y="-13" width="34" height="26" rx="4"/><path d="M-17-6h34M-10 8v-4m7 4V0m7 8V3m7 5V-2"/></g>
-    <text y="72" text-anchor="middle" font-size="25" font-weight="650" fill="var(--ink)">Panic Hub</text>
-    <text y="99" text-anchor="middle" font-size="19" fill="var(--muted)">Godot simulator interface</text>
   </g>
 </svg>
