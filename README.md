@@ -6,7 +6,7 @@
 
 **[Portfolio ↗](https://www.tamir39.com/)** · [LinkedIn](https://www.linkedin.com/in/tam-phi-vuong-tuong-686919388/) · [Email](mailto:tamphi5002@gmail.com)
 
-[About](#about-me) · [Projects](#selected-projects) · [Workflow](#how-i-work) · [Toolkit](#toolkit) · [Activity](#github-activity)
+[About](#about-me) · [Projects](#selected-projects) · [Workflow](#how-i-work) · [Experience](#experience--recognition) · [Toolkit](#toolkit) · [Activity](#github-activity)
 
 ## About me
 
